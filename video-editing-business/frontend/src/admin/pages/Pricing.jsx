@@ -54,6 +54,7 @@ function InlinePrice({ pkg, onSave }) {
           min="0"
           step="0.01"
           inputMode="decimal"
+          onWheel={(e) => e.currentTarget.blur()}
           value={value}
           disabled={busy}
           onChange={(e) => setValue(e.target.value)}

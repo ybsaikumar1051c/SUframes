@@ -2,17 +2,13 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import publicApi from '../services/publicApi'
 
 const SiteContext = createContext(null)
-const CACHE_KEY = 'vea_bootstrap_cache'
 const EMPTY = { settings: {}, services: [], pricing: [], categories: [], portfolio: [], testimonials: [] }
 
-function readCache() {
-  try { return JSON.parse(sessionStorage.getItem(CACHE_KEY)) || null } catch { return null }
-}
 
 export function SiteProvider({ children }) {
-  const cached = readCache()
-  const [data, setData] = useState(cached || EMPTY)
-  const [loading, setLoading] = useState(!cached)
+  // Always start from fresh server data so admin changes (prices etc.) never show stale values.
+  const [data, setData] = useState(EMPTY)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   const refresh = useCallback(async () => {
@@ -21,7 +17,6 @@ export function SiteProvider({ children }) {
       const next = { ...EMPTY, ...res, settings: res.settings || {} }
       setData(next)
       setError(null)
-      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(next)) } catch { /* quota */ }
     } catch (e) {
       setError(e)
     } finally {
@@ -31,6 +26,16 @@ export function SiteProvider({ children }) {
 
   // Always revalidate on mount so price changes show immediately (cache only avoids a blank first paint).
   useEffect(() => { refresh() }, [refresh])
+
+  // Refetch when the visitor comes back to the tab, so edits made in the admin show up.
+  useEffect(() => {
+    let last = Date.now()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && Date.now() - last > 30000) { last = Date.now(); refresh() }
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [refresh])
 
   useEffect(() => {
     const s = data.settings || {}

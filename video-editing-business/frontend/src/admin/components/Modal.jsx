@@ -7,20 +7,35 @@ const SIZES = { sm: 'md:max-w-md', md: 'md:max-w-lg', lg: 'md:max-w-2xl', xl: 'm
 
 export default function Modal({ open, onClose, title, size = 'md', footer, children }) {
   const panelRef = useRef(null)
+  // Keep the latest onClose without re-running the open/close effect on every parent render.
+  // (Parents pass inline arrow functions; depending on them re-ran this effect on each keystroke
+  // and moved focus off the field being typed in.)
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
+  const pressedOnBackdrop = useRef(false)
 
   useEffect(() => {
     if (!open) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') onClose?.() }
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      // Escape inside an open <select> or IME composition shouldn't close the dialog
+      if (e.isComposing || e.target?.tagName === 'SELECT') return
+      onCloseRef.current?.()
+    }
     document.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const t = setTimeout(() => panelRef.current?.focus(), 50)
+    // Focus the dialog once when it opens, unless something inside already has focus.
+    const t = setTimeout(() => {
+      const panel = panelRef.current
+      if (panel && !panel.contains(document.activeElement)) panel.focus({ preventScroll: true })
+    }, 50)
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = prev
       clearTimeout(t)
     }
-  }, [open, onClose])
+  }, [open])
 
   if (typeof document === 'undefined') return null
   return createPortal(
@@ -30,7 +45,8 @@ export default function Modal({ open, onClose, title, size = 'md', footer, child
           <motion.div
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={onClose}
+            onPointerDown={(e) => { pressedOnBackdrop.current = e.target === e.currentTarget }}
+            onClick={(e) => { if (pressedOnBackdrop.current && e.target === e.currentTarget) onCloseRef.current?.(); pressedOnBackdrop.current = false }}
           />
           <motion.div
             ref={panelRef}
@@ -49,7 +65,7 @@ export default function Modal({ open, onClose, title, size = 'md', footer, child
             <div className="flex items-center justify-between gap-3 px-5 md:px-6 pt-3 md:pt-5 pb-3 border-b border-white/10">
               <h2 className="text-lg font-semibold truncate">{title}</h2>
               <button
-                type="button" onClick={onClose} aria-label="Close"
+                type="button" onClick={() => onCloseRef.current?.()} aria-label="Close"
                 className="h-11 w-11 -mr-2 grid place-items-center rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition"
               >
                 <X size={20} />

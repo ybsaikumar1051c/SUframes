@@ -34,7 +34,15 @@ export const Input = forwardRef(function Input({ label, error, hint, className =
   return (
     <div className={className}>
       {label && <Label htmlFor={fid}>{label}</Label>}
-      <input ref={ref} id={fid} className={`input ${errCls(error)}`} aria-invalid={!!error} {...props} />
+      <input
+        ref={ref}
+        id={fid}
+        className={`input ${errCls(error)}`}
+        aria-invalid={!!error}
+        // Stop the mouse wheel from silently changing amounts while scrolling the form
+        onWheel={props.type === 'number' ? (e) => e.currentTarget.blur() : undefined}
+        {...props}
+      />
       <FieldError>{error}</FieldError>
       {!error && <Hint>{hint}</Hint>}
     </div>

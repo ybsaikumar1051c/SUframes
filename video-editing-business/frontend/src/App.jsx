@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import lazyPage from './lazyPage'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
+import VersionWatcher from './components/VersionWatcher.jsx'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout.jsx'
 import { SiteProvider } from './context/SiteContext.jsx'
@@ -33,6 +34,7 @@ const AdminTestimonials = lazyPage(() => import('./admin/pages/Testimonials.jsx'
 export default function App() {
   return (
     <ErrorBoundary>
+    <VersionWatcher />
     <Suspense fallback={<PageLoader />}>
       <Routes>
           <Route element={<SiteProvider><PublicLayout /></SiteProvider>}>
