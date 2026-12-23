@@ -5,8 +5,8 @@ compatibility_flags = ["nodejs_compat"]
 
 # Non-secret configuration. Override per environment as needed.
 [vars]
-FRONTEND_URL = "https://your-frontend.vercel.app"
-CORS_ORIGINS = "https://your-frontend.vercel.app,http://localhost:5173"
+FRONTEND_URL = "https://suframes.vercel.app"
+CORS_ORIGINS = "https://suframes.vercel.app,https://frontend-one-beta-52.vercel.app,http://localhost:5173"
 JWT_EXPIRE_MINUTES = "480"
 MAIL_FROM = "SUframes <onboarding@resend.dev>"
 
