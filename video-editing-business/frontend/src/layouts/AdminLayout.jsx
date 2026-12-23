@@ -186,17 +186,14 @@ export default function AdminLayout() {
         </header>
 
         <main className="relative px-3 sm:px-6 py-5 sm:py-8 max-w-[1500px] mx-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={location.pathname}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-            >
-              <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={location.pathname}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+          >
+            <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
+          </motion.div>
         </main>
       </div>
     </div>

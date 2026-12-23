@@ -7,6 +7,10 @@ import { MotionConfig } from 'framer-motion'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import './styles/index.css'
+import { reloadForNewVersion } from './lazyPage'
+
+// Vite fires this when a preloaded chunk from an older deploy is gone
+window.addEventListener('vite:preloadError', (e) => { if (reloadForNewVersion()) e.preventDefault() })
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

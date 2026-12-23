@@ -1,41 +1,40 @@
-import { lazy, Suspense } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
+import { Suspense } from 'react'
+import lazyPage from './lazyPage'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout.jsx'
 import { SiteProvider } from './context/SiteContext.jsx'
 import ProtectedRoute from './admin/ProtectedRoute.jsx'
 import { PageLoader } from './components/ui/Spinner.jsx'
 import Home from './pages/Home.jsx'
 
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'))
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'))
-const Terms = lazy(() => import('./pages/Terms.jsx'))
-const TrackRequest = lazy(() => import('./pages/TrackRequest.jsx'))
-const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+const ServiceDetail = lazyPage(() => import('./pages/ServiceDetail.jsx'))
+const PrivacyPolicy = lazyPage(() => import('./pages/PrivacyPolicy.jsx'))
+const Terms = lazyPage(() => import('./pages/Terms.jsx'))
+const TrackRequest = lazyPage(() => import('./pages/TrackRequest.jsx'))
+const NotFound = lazyPage(() => import('./pages/NotFound.jsx'))
 
-const AdminLayout = lazy(() => import('./layouts/AdminLayout.jsx'))
-const Login = lazy(() => import('./admin/pages/Login.jsx'))
-const ForgotPassword = lazy(() => import('./admin/pages/ForgotPassword.jsx'))
-const ResetPassword = lazy(() => import('./admin/pages/ResetPassword.jsx'))
-const Dashboard = lazy(() => import('./admin/pages/Dashboard.jsx'))
-const WebsiteSettings = lazy(() => import('./admin/pages/Settings.jsx'))
-const HomepageContent = lazy(() => import('./admin/pages/HomepageContent.jsx'))
-const ContactSettings = lazy(() => import('./admin/pages/ContactSettings.jsx'))
-const Profile = lazy(() => import('./admin/pages/Profile.jsx'))
-const AdminServices = lazy(() => import('./admin/pages/Services.jsx'))
-const AdminPricing = lazy(() => import('./admin/pages/Pricing.jsx'))
-const AdminPortfolio = lazy(() => import('./admin/pages/Portfolio.jsx'))
-const AdminEnquiries = lazy(() => import('./admin/pages/Enquiries.jsx'))
-const AdminOrders = lazy(() => import('./admin/pages/Orders.jsx'))
-const AdminTestimonials = lazy(() => import('./admin/pages/Testimonials.jsx'))
+const AdminLayout = lazyPage(() => import('./layouts/AdminLayout.jsx'))
+const Login = lazyPage(() => import('./admin/pages/Login.jsx'))
+const ForgotPassword = lazyPage(() => import('./admin/pages/ForgotPassword.jsx'))
+const ResetPassword = lazyPage(() => import('./admin/pages/ResetPassword.jsx'))
+const Dashboard = lazyPage(() => import('./admin/pages/Dashboard.jsx'))
+const WebsiteSettings = lazyPage(() => import('./admin/pages/Settings.jsx'))
+const HomepageContent = lazyPage(() => import('./admin/pages/HomepageContent.jsx'))
+const ContactSettings = lazyPage(() => import('./admin/pages/ContactSettings.jsx'))
+const Profile = lazyPage(() => import('./admin/pages/Profile.jsx'))
+const AdminServices = lazyPage(() => import('./admin/pages/Services.jsx'))
+const AdminPricing = lazyPage(() => import('./admin/pages/Pricing.jsx'))
+const AdminPortfolio = lazyPage(() => import('./admin/pages/Portfolio.jsx'))
+const AdminEnquiries = lazyPage(() => import('./admin/pages/Enquiries.jsx'))
+const AdminOrders = lazyPage(() => import('./admin/pages/Orders.jsx'))
+const AdminTestimonials = lazyPage(() => import('./admin/pages/Testimonials.jsx'))
 
 export default function App() {
-  const location = useLocation()
-  const isAdmin = location.pathname.startsWith('/admin')
   return (
+    <ErrorBoundary>
     <Suspense fallback={<PageLoader />}>
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={isAdmin ? 'admin' : location.pathname}>
+      <Routes>
           <Route element={<SiteProvider><PublicLayout /></SiteProvider>}>
             <Route path="/" element={<Home />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
@@ -62,8 +61,8 @@ export default function App() {
             <Route path="orders" element={<AdminOrders />} />
             <Route path="testimonials" element={<AdminTestimonials />} />
           </Route>
-        </Routes>
-      </AnimatePresence>
+      </Routes>
     </Suspense>
+    </ErrorBoundary>
   )
 }
