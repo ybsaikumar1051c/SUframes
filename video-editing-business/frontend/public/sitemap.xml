@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://suframes.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://suframes.vercel.app/track</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://suframes.vercel.app/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://suframes.vercel.app/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://suframes.vercel.app/services/instagram-reels-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/youtube-shorts-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/youtube-long-video-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/promotional-video-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/cinematic-video-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/wedding-video-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/business-advertisement-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/podcast-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/motion-graphics</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/thumbnail-designing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/color-grading</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://suframes.vercel.app/services/custom-video-editing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

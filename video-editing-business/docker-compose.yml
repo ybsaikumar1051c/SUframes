@@ -1,0 +1,71 @@
+# Local development stack: PostgreSQL + Cloudflare Workers dev server (wrangler) + Vite frontend.
+# Usage: cp .env.example .env  (edit values)  &&  docker compose up
+# Production uses Neon (DB), Cloudflare Workers (API) and Vercel (frontend) instead.
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-suframes}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-suframes}
+      POSTGRES_DB: ${POSTGRES_DB:-suframes}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-suframes} -d ${POSTGRES_DB:-suframes}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: node:20-alpine
+    working_dir: /app/backend
+    volumes:
+      - ./:/app
+      - backend_node_modules:/app/backend/node_modules
+    # wrangler reads backend/.dev.vars for secrets; --var forces the DB/CORS values below to win.
+    command: >-
+      sh -c "npm install && npx wrangler dev --ip 0.0.0.0 --port 8787
+      --var DATABASE_URL:$$DATABASE_URL --var FRONTEND_URL:$$FRONTEND_URL --var CORS_ORIGINS:$$CORS_ORIGINS"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-suframes}:${POSTGRES_PASSWORD:-suframes}@postgres:5432/${POSTGRES_DB:-suframes}?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:-change-me-local-dev-secret-change-me-local-dev}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-480}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@suframes.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe@123}
+      FRONTEND_URL: http://localhost:5173
+      CORS_ORIGINS: http://localhost:5173
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-SUframes <onboarding@resend.dev>}
+      ADMIN_NOTIFY_EMAIL: ${ADMIN_NOTIFY_EMAIL:-}
+    ports:
+      - "8787:8787"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app/frontend
+    volumes:
+      - ./:/app
+      - frontend_node_modules:/app/frontend/node_modules
+    command: sh -c "npm install && npm run dev -- --host"
+    environment:
+      VITE_API_URL: http://localhost:8787/api
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  backend_node_modules:
+  frontend_node_modules:

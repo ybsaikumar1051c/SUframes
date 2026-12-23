@@ -1,0 +1,13 @@
+{
+  "name": "SUframes - Professional Video Editing",
+  "short_name": "SUframes",
+  "description": "Professional video editing for Reels, YouTube, weddings, ads and more.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0b14",
+  "theme_color": "#7c3aed",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

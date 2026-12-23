@@ -1,0 +1,27 @@
+name = "suframes-api"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Non-secret configuration. Override per environment as needed.
+[vars]
+FRONTEND_URL = "https://your-frontend.vercel.app"
+CORS_ORIGINS = "https://your-frontend.vercel.app,http://localhost:5173"
+JWT_EXPIRE_MINUTES = "480"
+MAIL_FROM = "SUframes <onboarding@resend.dev>"
+
+# Secrets (set each with `npx wrangler secret put <NAME>`; for local dev put them in .dev.vars):
+#   DATABASE_URL           Neon connection string (postgres://...?sslmode=require)
+#   JWT_SECRET             long random string (32+ chars)
+#   ADMIN_EMAIL            optional: bootstrap admin email (used only when admins table is empty)
+#   ADMIN_PASSWORD         optional: bootstrap admin password
+#   CLOUDINARY_CLOUD_NAME  Cloudinary cloud name
+#   CLOUDINARY_API_KEY     Cloudinary API key
+#   CLOUDINARY_API_SECRET  Cloudinary API secret
+#   RESEND_API_KEY         optional: Resend API key for emails
+#   ADMIN_NOTIFY_EMAIL     optional: where new enquiry notifications go
+
+# Optional: Cloudflare Hyperdrive for pooled DB connections (used automatically if bound)
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<your-hyperdrive-id>"

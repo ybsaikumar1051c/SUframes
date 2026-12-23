@@ -1,0 +1,12 @@
+# Copy to .dev.vars for `npm run dev` (wrangler dev). Never commit .dev.vars.
+DATABASE_URL="postgres://user:password@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require"
+JWT_SECRET="change-me-to-a-long-random-string-at-least-32-chars"
+ADMIN_EMAIL="admin@example.com"
+ADMIN_PASSWORD="ChangeMe123!"
+CLOUDINARY_CLOUD_NAME=""
+CLOUDINARY_API_KEY=""
+CLOUDINARY_API_SECRET=""
+RESEND_API_KEY=""
+ADMIN_NOTIFY_EMAIL=""
+FRONTEND_URL="http://localhost:5173"
+CORS_ORIGINS="http://localhost:5173"
