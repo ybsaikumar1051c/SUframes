@@ -8,7 +8,7 @@ compatibility_flags = ["nodejs_compat"]
 FRONTEND_URL = "https://suframes.vercel.app"
 CORS_ORIGINS = "https://suframes.vercel.app,https://frontend-one-beta-52.vercel.app,http://localhost:5173"
 JWT_EXPIRE_MINUTES = "480"
-MAIL_FROM = "SUframes <onboarding@resend.dev>"
+MAIL_FROM = "SU.FRAMES <onboarding@resend.dev>"
 
 # Secrets (set each with `npx wrangler secret put <NAME>`; for local dev put them in .dev.vars):
 #   DATABASE_URL           Neon connection string (postgres://...?sslmode=require)
@@ -18,7 +18,9 @@ MAIL_FROM = "SUframes <onboarding@resend.dev>"
 #   CLOUDINARY_CLOUD_NAME  Cloudinary cloud name
 #   CLOUDINARY_API_KEY     Cloudinary API key
 #   CLOUDINARY_API_SECRET  Cloudinary API secret
-#   RESEND_API_KEY         optional: Resend API key for emails
+#   SMTP_USER, SMTP_PASS   optional: Gmail address + App Password for emails (preferred; no domain needed)
+#   SMTP_HOST, SMTP_PORT   optional: default smtp.gmail.com / 465
+#   RESEND_API_KEY         optional: Resend API key for emails (used when SMTP is not set)
 #   ADMIN_NOTIFY_EMAIL     optional: where new enquiry notifications go
 
 # Optional: Cloudflare Hyperdrive for pooled DB connections (used automatically if bound)

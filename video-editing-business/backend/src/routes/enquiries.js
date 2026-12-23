@@ -5,7 +5,7 @@ import { requireAdmin } from '../lib/security.js';
 import { HttpError, parsePagination } from '../lib/http.js';
 import { rateLimit } from '../lib/rateLimit.js';
 import { cloudinaryEnabled, uploadFile } from '../lib/cloudinary.js';
-import { notifyAdminNewEnquiry } from '../lib/email.js';
+import { notifyAdminNewEnquiry, sendCustomerConfirmation } from '../lib/email.js';
 import { toEnquiry, toOrder } from '../lib/serialize.js';
 import { trackingCode } from '../lib/utils.js';
 import { getAllSettings } from '../lib/settings.js';
@@ -282,7 +282,11 @@ r.post('/enquiries', rateLimit({ name: 'enquiry', key: 'enquiry', limit: 5, wind
     c,
     getAllSettings(sql)
       .catch(() => ({}))
-      .then((st) => notifyAdminNewEnquiry(c.env, enquiryOut, typeof st.email === 'string' ? st.email : undefined)),
+      // Email the studio and the customer; one failing does not stop the other.
+      .then((st) => Promise.allSettled([
+        notifyAdminNewEnquiry(c.env, enquiryOut, st),
+        sendCustomerConfirmation(c.env, enquiryOut, st),
+      ])),
   );
 
   return c.json(
