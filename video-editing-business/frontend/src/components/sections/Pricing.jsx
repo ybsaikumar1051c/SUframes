@@ -67,7 +67,7 @@ export function PackageCard({ pkg, currency, index = 0 }) {
             <div className="relative mt-5 flex flex-wrap gap-2">
               {pkg.delivery_time && <span className="chip"><Clock size={12} /> {pkg.delivery_time}</span>}
               {pkg.revisions !== null && pkg.revisions !== undefined && pkg.revisions !== '' && (
-                <span className="chip"><RefreshCw size={12} /> {pkg.revisions} {String(pkg.revisions) === '1' ? 'revision' : 'revisions'}</span>
+                <span className="chip"><RefreshCw size={12} /> {/revision|unlimited/i.test(String(pkg.revisions)) ? pkg.revisions : `${pkg.revisions} ${String(pkg.revisions) === '1' ? 'revision' : 'revisions'}`}</span>
               )}
             </div>
           )}

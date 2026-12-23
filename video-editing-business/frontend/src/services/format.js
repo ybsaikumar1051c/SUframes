@@ -11,7 +11,7 @@ export function formatPrice(amount, currency = 'INR') {
     return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-US', {
       style: 'currency',
       currency,
-      maximumFractionDigits: n % 1 === 0 ? 0 : 2,
+      maximumFractionDigits: currency === 'INR' || n % 1 === 0 ? 0 : 2,
     }).format(n)
   } catch {
     return `${currencySymbol(currency)}${n.toLocaleString()}`

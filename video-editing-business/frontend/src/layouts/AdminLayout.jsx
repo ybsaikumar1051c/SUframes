@@ -110,9 +110,9 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-ink-950 text-white">
+    <div className="min-h-[100dvh] overflow-x-clip bg-ink-950 text-white">
       {/* ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-0" aria-hidden>
+      <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden" aria-hidden>
         <div className="absolute -top-40 -left-40 h-[480px] w-[480px] rounded-full bg-brand-600/10 blur-3xl" />
         <div className="absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-accent-600/10 blur-3xl" />
       </div>
@@ -185,7 +185,7 @@ export default function AdminLayout() {
           </div>
         </header>
 
-        <main className="relative px-3 sm:px-6 py-5 sm:py-8 max-w-[1500px] mx-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <main className="relative px-4 sm:px-6 py-5 sm:py-8 max-w-[1500px] mx-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <motion.div
             key={location.pathname}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}

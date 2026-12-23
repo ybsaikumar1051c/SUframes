@@ -1,5 +1,5 @@
 -- =====================================================================
--- SUframes - sample seed data (idempotent: safe to run repeatedly)
+-- SU.FRAMES - sample seed data (idempotent: safe to run repeatedly)
 -- Run after schema.sql. Does NOT create admin accounts
 -- (use `npm run create-admin` or the ADMIN_EMAIL/ADMIN_PASSWORD bootstrap).
 -- Settings use ON CONFLICT DO NOTHING so admin edits are never overwritten.
@@ -9,7 +9,7 @@
 -- website_settings
 -- ---------------------------------------------------------------------
 INSERT INTO website_settings (key, value) VALUES
-  ('business_name',       to_jsonb('SUframes'::text)),
+  ('business_name',       to_jsonb('SU.FRAMES'::text)),
   ('tagline',             to_jsonb('Professional Video Editing Studio'::text)),
   ('logo_url',            to_jsonb(''::text)),
   ('favicon_url',         to_jsonb(''::text)),
@@ -20,22 +20,22 @@ INSERT INTO website_settings (key, value) VALUES
   ('hero_primary_cta',    to_jsonb('Get Started'::text)),
   ('hero_secondary_cta',  to_jsonb('Explore Our Work'::text)),
   ('about_heading',       to_jsonb('Editors Who Care About Your Story'::text)),
-  ('about_content',       to_jsonb($$SUframes is a team of passionate video editors, colorists and motion designers helping creators, businesses and couples turn raw footage into scroll-stopping content. From punchy Instagram Reels to cinematic wedding films, we combine storytelling, pacing and polish to make every frame count.
+  ('about_content',       to_jsonb($$SU.FRAMES is a team of passionate video editors, colorists and motion designers helping creators, businesses and couples turn raw footage into scroll-stopping content. From punchy Instagram Reels to cinematic wedding films, we combine storytelling, pacing and polish to make every frame count.
 
 We work remotely with clients across India and worldwide, with transparent pricing, fast turnaround and revisions until you love the result.$$::text)),
   ('about_image_url',     to_jsonb(''::text)),
   ('about_points',        '["Experienced editors for every content format","Transparent, affordable pricing in INR","Fast 24-72 hour turnaround on most projects","Revisions included with every package","Secure handling of your footage","Direct WhatsApp support"]'::jsonb),
-  ('seo_title',           to_jsonb('SUframes | Professional Video Editing Services - Reels, YouTube, Wedding'::text)),
-  ('seo_description',     to_jsonb('SUframes offers professional video editing for Instagram Reels, YouTube, weddings, podcasts, ads, motion graphics, thumbnails and color grading. Affordable pricing and fast delivery.'::text)),
+  ('seo_title',           to_jsonb('SU.FRAMES | Professional Video Editing Services - Reels, YouTube, Wedding'::text)),
+  ('seo_description',     to_jsonb('SU.FRAMES offers professional video editing for Instagram Reels, YouTube, weddings, podcasts, ads, motion graphics, thumbnails and color grading. Affordable pricing and fast delivery.'::text)),
   ('og_image_url',        to_jsonb(''::text)),
   ('whatsapp_number',     to_jsonb('919876543210'::text)),
-  ('whatsapp_message',    to_jsonb('Hi SUframes! I would like to know more about your video editing services.'::text)),
+  ('whatsapp_message',    to_jsonb('Hi SU.FRAMES! I would like to know more about your video editing services.'::text)),
   ('phone',               to_jsonb('+91 98765 43210'::text)),
   ('email',               to_jsonb('hello@suframes.com'::text)),
   ('address',             to_jsonb('Hyderabad, Telangana, India (Remote studio - serving clients worldwide)'::text)),
   ('working_hours',       to_jsonb('Mon - Sat: 10:00 AM - 8:00 PM IST'::text)),
   ('footer_description',  to_jsonb('Professional video editing for creators, brands and couples. Reels, YouTube, weddings, ads and more - delivered fast.'::text)),
-  ('footer_text',         to_jsonb('© 2026 SUframes. All rights reserved.'::text)),
+  ('footer_text',         to_jsonb('© 2026 SU.FRAMES. All rights reserved.'::text)),
   ('currency',            to_jsonb('INR'::text)),
   ('currency_symbol',     to_jsonb('₹'::text)),
   ('pricing_note',        to_jsonb('Prices are indicative. Final quotes depend on footage length, complexity and turnaround. Custom packages available on request.'::text)),
@@ -46,7 +46,7 @@ We work remotely with clients across India and worldwide, with transparent prici
      "portfolio":     {"title": "Our Work", "subtitle": "A glimpse of projects we have edited for our clients"},
      "pricing":       {"title": "Simple, Transparent Pricing", "subtitle": "Choose a package that fits your content and budget"},
      "how_it_works":  {"title": "How It Works", "subtitle": "From raw footage to final video in four easy steps"},
-     "why_choose_us": {"title": "Why Choose SUframes", "subtitle": "Quality editing, honest pricing and real support"},
+     "why_choose_us": {"title": "Why Choose SU.FRAMES", "subtitle": "Quality editing, honest pricing and real support"},
      "testimonials":  {"title": "What Our Clients Say", "subtitle": "Creators and businesses who trust us with their content"},
      "about":         {"title": "About Us", "subtitle": "The team behind your next great video"},
      "contact":       {"title": "Get In Touch", "subtitle": "Share your requirements and get a quote today"}
@@ -74,7 +74,7 @@ We work remotely with clients across India and worldwide, with transparent prici
    ]'::jsonb),
   ('privacy_policy',      to_jsonb($$Last updated: January 2026
 
-SUframes ("we", "us", "our") respects your privacy. This policy explains what information we collect, how we use it and the choices you have.
+SU.FRAMES ("we", "us", "our") respects your privacy. This policy explains what information we collect, how we use it and the choices you have.
 
 ## Information We Collect
 When you submit an enquiry we collect your name, email address, WhatsApp number, project requirements, reference links and any files you choose to upload. We also record basic technical data such as your IP address to prevent spam and abuse.
@@ -98,10 +98,10 @@ You may request access to, correction of or deletion of your personal informatio
 If you have any questions about this privacy policy, please email hello@suframes.com or message us on WhatsApp.$$::text)),
   ('terms_conditions',    to_jsonb($$Last updated: January 2026
 
-By using the SUframes website and services you agree to the following terms.
+By using the SU.FRAMES website and services you agree to the following terms.
 
 ## Services
-SUframes provides video editing, motion graphics, thumbnail design, color grading and related creative services. The exact scope, deliverables and timeline of each project are agreed with you before work begins.
+SU.FRAMES provides video editing, motion graphics, thumbnail design, color grading and related creative services. The exact scope, deliverables and timeline of each project are agreed with you before work begins.
 
 ## Quotations and Payments
 Prices shown on the website are indicative. A final quotation is shared after reviewing your requirements. An advance payment may be required before work starts, with the remaining balance due before the final delivery of high-resolution files.
@@ -113,13 +113,13 @@ Each package includes the number of revisions stated in the package. Additional 
 Delivery timelines start once we receive all footage, assets and the advance payment. We make every effort to meet deadlines; delays caused by late feedback or missing assets may extend the timeline.
 
 ## Content Ownership
-You retain full ownership of your footage and the final edited video. You confirm that you have the rights to all footage, music and assets you provide. SUframes may showcase completed work in its portfolio only with your permission.
+You retain full ownership of your footage and the final edited video. You confirm that you have the rights to all footage, music and assets you provide. SU.FRAMES may showcase completed work in its portfolio only with your permission.
 
 ## Cancellations and Refunds
 If you cancel after work has started, the advance payment may be retained to cover work already completed. Refunds, where applicable, are handled case by case.
 
 ## Limitation of Liability
-SUframes is not liable for indirect or consequential losses arising from the use of our services. Our total liability is limited to the amount paid for the specific project.
+SU.FRAMES is not liable for indirect or consequential losses arising from the use of our services. Our total liability is limited to the amount paid for the specific project.
 
 ## Contact
 For any questions about these terms, contact us at hello@suframes.com.$$::text))
@@ -293,7 +293,7 @@ INSERT INTO testimonials (customer_name, customer_role, avatar_url, rating, revi
 SELECT v.name, v.role, NULL, v.rating, v.review, v.featured, TRUE, v.sort_order
 FROM (VALUES
   ('Priya Sharma',   'Lifestyle Creator, 180K Instagram followers', 5::smallint,
-   'SUframes completely changed how my Reels perform. The captions and transitions are always on trend and my engagement has nearly doubled. Super quick delivery too!', TRUE, 1),
+   'SU.FRAMES completely changed how my Reels perform. The captions and transitions are always on trend and my engagement has nearly doubled. Super quick delivery too!', TRUE, 1),
   ('Rahul Verma',    'Tech YouTuber, 250K subscribers', 5::smallint,
    'I send raw footage and get back a polished video with B-roll, graphics and perfect pacing. They understand my style and save me hours every week.', TRUE, 2),
   ('Ananya & Karthik', 'Wedding Clients, Bengaluru', 5::smallint,
