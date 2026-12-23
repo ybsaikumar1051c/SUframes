@@ -8,6 +8,8 @@
   body { @apply bg-ink-950 text-white font-sans font-light overflow-x-hidden; }
   body { background-image: radial-gradient(ellipse at top, rgba(212,165,60,0.06), transparent 60%); }
   h1, h2, h3, h4 { @apply font-display font-semibold tracking-normal; }
+  /* Cormorant defaults to old-style figures (1 looks like "ɪ"); use lining figures for numbers and prices. */
+  .font-display, h1, h2, h3, h4 { font-feature-settings: "lnum" 1; }
   strong, b { @apply font-semibold; }
   ::selection { background: rgba(212,165,60,0.4); color: #fff; }
   *:focus-visible { @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-ink-950; }

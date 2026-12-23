@@ -70,7 +70,7 @@ export default function Dashboard() {
         }
       />
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4 [&>*]:min-w-0">
         {loading && !data
           ? Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-[104px]" />)
           : stats.map((s, i) => (
@@ -80,7 +80,7 @@ export default function Dashboard() {
           ))}
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
         <Card title="Enquiries (last 6 months)" className="lg:col-span-2">
           {loading && !data ? <ChartSkeleton /> : (
             <div className="h-[260px] -ml-3">
@@ -140,7 +140,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
         <Card title="Orders by status">
           {loading && !data ? <ChartSkeleton /> : (
             <div className="h-[260px] -ml-3">

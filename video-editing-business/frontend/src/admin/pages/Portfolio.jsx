@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, Reorder, useDragControls } from 'framer-motion'
 import toast from 'react-hot-toast'
 import {
@@ -31,8 +31,10 @@ const thumbOf = (v) => (v.thumbnail_url ? cldTransform(v.thumbnail_url, 'f_auto,
 
 function Thumb({ v, className = '' }) {
   const src = thumbOf(v)
-  return src ? (
-    <img src={src} alt="" loading="lazy" draggable={false} className={`h-full w-full object-cover ${className}`} />
+  const [failed, setFailed] = useState(false)
+  useEffect(() => setFailed(false), [src])
+  return src && !failed ? (
+    <img src={src} alt="" loading="lazy" draggable={false} onError={() => setFailed(true)} className={`h-full w-full object-cover ${className}`} />
   ) : (
     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-600/30 to-accent-500/20">
       <Film className="h-8 w-8 text-white/40" />

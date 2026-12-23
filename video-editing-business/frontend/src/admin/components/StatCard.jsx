@@ -46,7 +46,7 @@ export default function StatCard({ icon: Icon, label, value, prefix = '', suffix
       <div className={`pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br ${c.split(' ').slice(0, 2).join(' ')} blur-2xl`} />
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs sm:text-sm text-white/55 truncate">{label}</p>
+          <p className="text-xs sm:text-sm leading-snug text-white/55 break-words">{label}</p>
           <p className="mt-1.5 text-xl sm:text-2xl md:text-3xl font-bold font-display tabular-nums truncate">
             {prefix}{display}{suffix}
           </p>

@@ -86,9 +86,9 @@ export const Select = forwardRef(function Select({ label, error, hint, className
 export function Toggle({ checked = false, onChange, label, description, disabled = false, className = '' }) {
   const id = useId()
   return (
-    <div className={`flex items-start justify-between gap-4 min-h-[44px] ${disabled ? 'opacity-50' : ''} ${className}`}>
+    <div className={`flex ${description ? "items-start" : "items-center"} justify-between gap-4 min-h-[44px] ${disabled ? 'opacity-50' : ''} ${className}`}>
       {(label || description) && (
-        <label htmlFor={id} className="flex-1 cursor-pointer select-none pt-1">
+        <label htmlFor={id} className={`flex-1 cursor-pointer select-none ${description ? "pt-1" : ""}`}>
           {label && <span className="block text-sm font-medium text-white/85">{label}</span>}
           {description && <span className="block text-xs text-white/45 mt-0.5">{description}</span>}
         </label>

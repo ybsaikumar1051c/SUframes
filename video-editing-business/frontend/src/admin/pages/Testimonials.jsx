@@ -166,7 +166,7 @@ export default function Testimonials() {
       </div>
 
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <div key={i} className="glass rounded-2xl p-5 space-y-4 animate-pulse">
               <div className="flex items-center gap-3"><div className="h-12 w-12 rounded-full bg-white/10" /><div className="flex-1 space-y-2"><div className="h-4 w-1/2 bg-white/10 rounded" /><div className="h-3 w-1/3 bg-white/5 rounded" /></div></div>
@@ -182,7 +182,7 @@ export default function Testimonials() {
           action={!q && <button type="button" className="btn-primary" onClick={openNew}><Plus className="h-4 w-4" /> Add testimonial</button>}
         />
       ) : (
-        <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
           <AnimatePresence>
             {filtered.map((t, i) => (
               <motion.article

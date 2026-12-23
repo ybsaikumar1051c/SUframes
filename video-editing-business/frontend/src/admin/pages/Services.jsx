@@ -54,6 +54,7 @@ export default function Services() {
   const { data, setData, loading, error, reload } = useAdminData(() => adminApi.services.list(), [])
   const services = Array.isArray(data) ? data : data?.items || []
   const [q, setQ] = useState('')
+  const [brokenImgs, setBrokenImgs] = useState({})
   const [editing, setEditing] = useState(null) // null | 'new' | service
   const [form, setForm] = useState(EMPTY)
   const [errors, setErrors] = useState({})
@@ -198,8 +199,8 @@ export default function Services() {
                 className={`glass flex flex-col overflow-hidden rounded-2xl transition ${s.is_active ? '' : 'opacity-60'}`}
               >
                 <button type="button" onClick={() => openEdit(s)} className="group relative block aspect-video w-full overflow-hidden bg-ink-800 text-left">
-                  {s.image_url ? (
-                    <img src={cldTransform(s.image_url, 'f_auto,q_auto,w_600')} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  {s.image_url && !brokenImgs[s.id] ? (
+                    <img src={cldTransform(s.image_url, 'f_auto,q_auto,w_600')} alt="" loading="lazy" onError={() => setBrokenImgs((b) => ({ ...b, [s.id]: true }))} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-600/30 to-accent-500/20">
                       <DynamicIcon name={s.icon} className="h-12 w-12 text-brand-400" />

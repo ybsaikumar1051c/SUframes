@@ -320,10 +320,10 @@ export default function Pricing() {
                                   {serviceName(p.service_id) && <span className="chip">{serviceName(p.service_id)}</span>}
                                 </div>
                                 <p className="mt-0.5 truncate text-xs text-white/50">
-                                  {[p.delivery_time, p.revisions && `${p.revisions} revisions`, p.features?.length && `${p.features.length} features`].filter(Boolean).join(' · ') || p.description}
+                                  {[p.delivery_time, p.revisions && (/^\d+$/.test(String(p.revisions).trim()) ? `${p.revisions} revision${Number(p.revisions) === 1 ? "" : "s"}` : String(p.revisions)), p.features?.length && `${p.features.length} features`].filter(Boolean).join(' · ') || p.description}
                                 </p>
                               </div>
-                              <div className="flex items-center justify-between gap-2 sm:justify-end">
+                              <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
                                 <InlinePrice pkg={p} onSave={(price) => quickUpdate(p, { price }, 'Price updated')} />
                                 <div className="flex items-center gap-1">
                                   <button
