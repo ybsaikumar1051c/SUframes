@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Instagram, Youtube, Facebook, Twitter, Linkedin, MessageCircle, Globe, Mail, Phone, Play } from 'lucide-react'
+import { BrandMark } from './Navbar'
 import { useSite } from '../../context/SiteContext'
 import { whatsappLink } from '../../services/format'
 
@@ -33,14 +34,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="sm:col-span-2 lg:col-span-4">
             <Link to="/" className="inline-flex items-center gap-3 min-h-[44px]" aria-label={`${name} home`}>
-              {settings.logo_url ? (
-                <img src={settings.logo_url} alt="" className="h-10 w-auto max-w-[140px] object-contain" />
-              ) : (
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-                  <Play className="ml-0.5 h-5 w-5 text-white" fill="currentColor" aria-hidden="true" />
-                </span>
-              )}
-              <span className="font-display text-xl font-bold">{name}</span>
+              <BrandMark settings={settings} size="lg" />
             </Link>
             <p className="mt-4 max-w-sm text-white/55 leading-relaxed">
               {settings.footer_description || 'Professional video editing for creators, brands and businesses. We turn raw footage into stories people remember.'}

@@ -15,19 +15,41 @@ const LINKS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export function BrandMark({ settings, size = 'h-9 w-9' }) {
+export function BrandMark({ settings, size = 'md', showText = true }) {
   const name = settings.business_name || 'SU.FRAMES'
+  const tagline = settings.tagline || 'Shoot / Edit / Create'
+  const dims = size === 'lg' ? 'h-14 w-14' : size === 'sm' ? 'h-10 w-10' : 'h-11 w-11 sm:h-[52px] sm:w-[52px]'
+  const [main, rest] = name.includes('.') ? [name.split('.')[0], name.slice(name.indexOf('.'))] : [name, '']
   return (
-    <span className="flex items-center gap-2.5 min-w-0">
-      {settings.logo_url ? (
-        <img src={settings.logo_url} alt={name} className="h-9 w-auto max-w-[140px] object-contain" decoding="async" />
-      ) : (
-        <span className={`relative ${size} shrink-0 grid place-items-center rounded-xl bg-brand-gradient shadow-glow`}>
-          <span className="ml-0.5 h-0 w-0 border-y-[6px] border-y-transparent border-l-[10px] border-l-white" />
+    <span className="group flex items-center gap-3 min-w-0">
+      <span className={`relative ${dims} shrink-0 rounded-full p-[2px] bg-gradient-to-br from-brand-200 via-brand-500 to-brand-700 shadow-[0_0_24px_-4px_rgba(212,165,60,0.55)] transition-shadow duration-500 group-hover:shadow-[0_0_34px_-2px_rgba(228,191,95,0.75)]`}>
+        <span className="block h-full w-full overflow-hidden rounded-full bg-ink-950">
+          {settings.logo_url ? (
+            <img
+              src={settings.logo_url.replace('/upload/', '/upload/c_fill,g_center,w_160,h_160,f_auto,q_auto/')}
+              alt={name}
+              width="48"
+              height="48"
+              className="h-full w-full scale-[1.28] object-cover transition-transform duration-700 group-hover:scale-[1.36]"
+              decoding="async"
+            />
+          ) : (
+            <span className="grid h-full w-full place-items-center bg-brand-gradient">
+              <span className="ml-0.5 h-0 w-0 border-y-[6px] border-y-transparent border-l-[10px] border-l-ink-950" />
+            </span>
+          )}
         </span>
-      )}
-      {!settings.logo_url && (
-        <span className="font-display text-lg sm:text-xl font-bold tracking-tight truncate">{name}</span>
+      </span>
+      {showText && (
+        <span className="flex min-w-0 flex-col leading-none">
+          <span className="font-display text-xl sm:text-2xl font-semibold tracking-[0.08em] truncate">
+            <span className="text-white">{main}</span>
+            <span className="text-gold">{rest}</span>
+          </span>
+          <span className="mt-1 hidden sm:block text-[9px] font-medium uppercase tracking-[0.35em] text-brand-300/70 truncate">
+            {tagline}
+          </span>
+        </span>
       )}
     </span>
   )

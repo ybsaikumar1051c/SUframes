@@ -255,11 +255,11 @@ function FloatingElements({ reduced, mx, my, scrollY }) {
         <span className="grid place-items-center h-12 w-12 rounded-2xl glass-strong text-brand-300 shadow-glow"><Scissors size={20} /></span>
       </FloatCard>
       <FloatCard {...common} depth={1.4} className="right-[18%] top-[48%]" delay={0.9} floatDur={5.5}>
-        <span className="flex items-center gap-1.5 rounded-full bg-brand-500 px-2.5 py-1 text-[11px] font-semibold shadow-glow">
-          <MousePointer2 size={12} className="fill-white" /> Editor
+        <span className="flex items-center gap-1.5 rounded-full bg-brand-500 px-2.5 py-1 text-[11px] font-semibold text-ink-950 shadow-glow">
+          <MousePointer2 size={12} className="fill-ink-950" /> Editor
         </span>
       </FloatCard>
-      <FloatCard {...common} depth={0.9} className="right-[34%] top-[8%]" delay={1.1} floatDur={6.5}>
+      <FloatCard {...common} depth={0.9} className="right-[40%] top-[62%]" delay={1.1} floatDur={6.5}>
         <span className="grid place-items-center h-10 w-10 rounded-xl glass-strong text-accent-300"><Play size={16} className="fill-current" /></span>
       </FloatCard>
     </div>
