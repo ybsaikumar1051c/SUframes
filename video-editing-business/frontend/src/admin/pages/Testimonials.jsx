@@ -182,12 +182,11 @@ export default function Testimonials() {
           action={!q && <button type="button" className="btn-primary" onClick={openNew}><Plus className="h-4 w-4" /> Add testimonial</button>}
         />
       ) : (
-        <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
+        <motion.div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
           <AnimatePresence>
             {filtered.map((t, i) => (
               <motion.article
                 key={t.id}
-                layout
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}

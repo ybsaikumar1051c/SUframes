@@ -273,11 +273,11 @@ export default function Pricing() {
       ) : groups.length === 0 ? (
         <EmptyState icon={Tag} title="No pricing packages yet" message="Create packages like Basic, Standard and Premium." action={<button className="btn-primary min-h-[44px]" onClick={() => openNew('')}><Plus className="h-4 w-4" /> Add package</button>} />
       ) : (
-        <motion.div layout className="space-y-4">
+        <motion.div className="space-y-4">
           {groups.map(([group, items]) => {
             const isCollapsed = !!collapsed[group]
             return (
-              <motion.section layout key={group} className="glass overflow-hidden rounded-2xl">
+              <motion.section key={group} className="glass overflow-hidden rounded-2xl">
                 <div className="flex items-center justify-between gap-2 p-3 sm:p-4">
                   <button
                     type="button"
@@ -307,7 +307,6 @@ export default function Pricing() {
                           {items.map((p) => (
                             <motion.li
                               key={p.id}
-                              layout
                               initial={{ opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
                               exit={{ opacity: 0, x: 10 }}
@@ -390,7 +389,7 @@ export default function Pricing() {
             <Input label="Discount %" type="number" min="0" max="100" step="1" inputMode="numeric" value={form.discount_percent} onChange={set('discount_percent')} error={errors.discount_percent} />
             <Input label="Currency" value={form.currency} onChange={set('currency')} maxLength={3} />
           </div>
-          <motion.div layout className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 p-3">
+          <motion.div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 p-3">
             <span className="text-sm text-white/60">Final price on website</span>
             <span className="flex items-baseline gap-2">
               {Number(form.discount_percent) > 0 && form.price !== '' && <s className="text-sm text-white/40">{formatPrice(form.price, form.currency || 'INR')}</s>}

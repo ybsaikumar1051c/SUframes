@@ -347,12 +347,22 @@ r.get('/admin/enquiries', requireAdmin, async (c) => {
               or tracking_code ilike ${like} or coalesce(service_name, '') ilike ${like})`
           : sql``
       }`;
-  const [{ total }] = await sql`select count(*)::int as total from enquiries ${where()}`;
-  const rows = await sql`
-    select * from enquiries ${where()}
-    order by created_at desc, id desc
-    limit ${pageSize} offset ${offset}`;
-  return c.json({ items: rows.map(toEnquiry), total, page, page_size: pageSize });
+  const [[{ total }], rows, countRows] = await Promise.all([
+    sql`select count(*)::int as total from enquiries ${where()}`,
+    sql`
+      select * from enquiries ${where()}
+      order by created_at desc, id desc
+      limit ${pageSize} offset ${offset}`,
+    // Per-status totals for the filter tabs, so the admin UI needs one request instead of one per status.
+    sql`select status, count(*)::int as n from enquiries group by status`,
+  ]);
+  const status_counts = { all: 0 };
+  for (const s of ENQUIRY_STATUS) status_counts[s] = 0;
+  for (const r of countRows) {
+    status_counts[r.status] = r.n;
+    status_counts.all += r.n;
+  }
+  return c.json({ items: rows.map(toEnquiry), total, page, page_size: pageSize, status_counts });
 });
 
 r.get('/admin/enquiries/:id', requireAdmin, async (c) => {

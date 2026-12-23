@@ -22,7 +22,8 @@
 @layer components {
   .container-x { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
   .section-y { @apply py-20 md:py-28; }
-  .glass { @apply bg-white/[0.035] backdrop-blur-xl border border-brand-300/10; }
+  /* Blur only from lg up: on phones dozens of blurred cards make every frame (scroll, page switch) expensive. */
+  .glass { @apply bg-white/[0.045] lg:bg-white/[0.035] lg:backdrop-blur-xl border border-brand-300/10; }
   .glass-strong { @apply bg-ink-800/85 backdrop-blur-2xl border border-brand-300/15; }
   .text-gradient { @apply bg-gradient-to-r from-brand-200 via-brand-400 to-brand-600 bg-clip-text text-transparent; }
   .text-gold { @apply bg-gradient-to-b from-brand-200 via-brand-400 to-brand-600 bg-clip-text text-transparent; }

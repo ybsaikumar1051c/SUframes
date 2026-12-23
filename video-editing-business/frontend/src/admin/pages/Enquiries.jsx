@@ -15,9 +15,14 @@ import { Textarea, Select } from '../components/FormField'
 import PageHeader from '../components/PageHeader'
 import StatusBadge from '../components/StatusBadge'
 import EmptyState from '../components/EmptyState'
+import { trackCache } from '../hooks/useAdminData'
 import AdminTable from '../components/AdminTable'
 
 const PAGE_SIZE = 20
+// Last results, kept while the admin app is open, so returning to this module is instant.
+const listCache = trackCache(new Map())
+const countsCache = trackCache(new Map())
+const listKey = (status, q, page) => JSON.stringify([status, q, page])
 const isHttp = (u) => /^https?:\/\//i.test(String(u || '').trim())
 
 function useDebounced(value, delay = 350) {
@@ -164,9 +169,9 @@ export default function Enquiries() {
   const [query, setQuery] = useState('')
   const q = useDebounced(query.trim())
   const [page, setPage] = useState(1)
-  const [data, setData] = useState({ items: [], total: 0 })
-  const [loading, setLoading] = useState(true)
-  const [counts, setCounts] = useState({})
+  const [data, setData] = useState(() => listCache.get(listKey('', '', 1)) || { items: [], total: 0 })
+  const [loading, setLoading] = useState(() => !listCache.has(listKey('', '', 1)))
+  const [counts, setCounts] = useState(() => countsCache.get('v') || {})
 
   const [selected, setSelected] = useState(null)
   const [detailLoading, setDetailLoading] = useState(false)
@@ -180,10 +185,17 @@ export default function Enquiries() {
 
   const load = useCallback(async () => {
     const id = ++reqId.current
-    setLoading(true)
+    const key = listKey(status, q, page)
+    if (listCache.has(key)) setData(listCache.get(key))
+    else setLoading(true)
     try {
       const res = await adminApi.enquiries.list({ status: status || undefined, q: q || undefined, page, page_size: PAGE_SIZE })
-      if (id === reqId.current) setData({ items: res?.items || [], total: res?.total || 0 })
+      const next = { items: res?.items || [], total: res?.total || 0 }
+      listCache.set(key, next)
+      if (id === reqId.current) {
+        setData(next)
+        if (res?.status_counts) { countsCache.set('v', res.status_counts); setCounts(res.status_counts) }
+      }
     } catch (e) {
       if (id === reqId.current) toast.error(getErrorMessage(e))
     } finally {
@@ -193,6 +205,9 @@ export default function Enquiries() {
 
   const loadCounts = useCallback(async () => {
     try {
+      // One request: the list endpoint returns per-status totals.
+      const one = await adminApi.enquiries.list({ page: 1, page_size: 1 }).catch(() => null)
+      if (one?.status_counts) { countsCache.set('v', one.status_counts); setCounts(one.status_counts); return }
       const keys = ['', ...ENQUIRY_STATUSES]
       const results = await Promise.all(
         keys.map((s) => adminApi.enquiries.list({ status: s || undefined, page: 1, page_size: 1 }).catch(() => null))
@@ -208,7 +223,6 @@ export default function Enquiries() {
   }, [])
 
   useEffect(() => { load() }, [load])
-  useEffect(() => { loadCounts() }, [loadCounts])
   useEffect(() => { setPage(1) }, [status, q])
 
   // Auto-open via ?id=
@@ -240,6 +254,7 @@ export default function Enquiries() {
   }
 
   const patchLocal = (id, patch) => {
+    listCache.clear() // saved lists are now out of date; the next visit refetches
     setData((d) => ({ ...d, items: d.items.map((it) => (it.id === id ? { ...it, ...patch } : it)) }))
     setSelected((s) => (s && s.id === id ? { ...s, ...patch } : s))
   }
@@ -296,6 +311,7 @@ export default function Enquiries() {
     const target = deleteTarget
     setDeleting(true)
     const snapshot = data
+    listCache.clear()
     setData((d) => ({ ...d, items: d.items.filter((it) => it.id !== target.id), total: Math.max(0, d.total - 1) }))
     try {
       await adminApi.enquiries.remove(target.id)

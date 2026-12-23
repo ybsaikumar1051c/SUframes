@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import adminApi from '../services/adminApi'
+import { clearAdminCache } from '../admin/hooks/useAdminData'
 import { TOKEN_KEY } from '../services/api'
 
 const AuthContext = createContext(null)
@@ -37,6 +38,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     try { await adminApi.logout() } catch { /* ignore */ }
+    clearAdminCache()
     localStorage.removeItem(TOKEN_KEY)
     setToken(null)
     setAdmin(null)

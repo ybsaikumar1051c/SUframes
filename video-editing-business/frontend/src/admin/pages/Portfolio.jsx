@@ -381,12 +381,11 @@ export default function Portfolio() {
           action={<button className="btn-primary min-h-[44px]" onClick={openNew}><Plus className="h-4 w-4" /> Add video</button>}
         />
       ) : (
-        <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        <motion.div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           <AnimatePresence initial={false}>
             {filtered.map((v) => (
               <motion.div
                 key={v.id}
-                layout
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}

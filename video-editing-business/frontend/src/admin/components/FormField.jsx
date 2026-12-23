@@ -104,7 +104,7 @@ export function Toggle({ checked = false, onChange, label, description, disabled
         className="shrink-0 h-11 w-14 grid place-items-center disabled:cursor-not-allowed"
       >
         <span className={`relative flex h-7 w-12 items-center rounded-full p-1 transition-colors duration-300 ${checked ? 'bg-brand-gradient shadow-glow justify-end' : 'bg-white/10 justify-start'}`}>
-          <motion.span layout transition={{ type: 'spring', stiffness: 600, damping: 32 }} className="h-5 w-5 rounded-full bg-white shadow" />
+          <motion.span transition={{ type: 'spring', stiffness: 600, damping: 32 }} className="h-5 w-5 rounded-full bg-white shadow" />
         </span>
       </button>
     </div>

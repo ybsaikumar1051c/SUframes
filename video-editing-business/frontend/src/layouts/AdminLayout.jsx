@@ -23,6 +23,22 @@ const NAV = [
   { to: '/admin/profile', label: 'Profile', icon: UserCircle },
 ]
 
+// Download every admin module's code in the background after the first page shows,
+// so switching modules never waits on a network round trip for JavaScript.
+const PREFETCH = [
+  () => import('../admin/pages/Dashboard.jsx'), () => import('../admin/pages/Enquiries.jsx'),
+  () => import('../admin/pages/Orders.jsx'), () => import('../admin/pages/Services.jsx'),
+  () => import('../admin/pages/Pricing.jsx'), () => import('../admin/pages/Portfolio.jsx'),
+  () => import('../admin/pages/Testimonials.jsx'), () => import('../admin/pages/HomepageContent.jsx'),
+  () => import('../admin/pages/Settings.jsx'), () => import('../admin/pages/ContactSettings.jsx'),
+  () => import('../admin/pages/Profile.jsx'),
+]
+function prefetchAdminPages() {
+  const run = () => PREFETCH.reduce((p, f) => p.then(() => f().catch(() => {})), Promise.resolve())
+  if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 3000 })
+  else setTimeout(run, 1500)
+}
+
 const initials = (name = '', email = '') => {
   const src = name.trim() || email.split('@')[0] || 'A'
   return src.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase()
@@ -52,7 +68,7 @@ function NavList({ collapsed, onNavigate, layoutId, onLogout }) {
         >
           {({ isActive }) => (
             <>
-              {isActive && (
+              {isActive && (layoutId ? (
                 <motion.span
                   layoutId={layoutId}
                   className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-500/25 to-accent-500/10 border border-brand-500/30"
@@ -60,7 +76,14 @@ function NavList({ collapsed, onNavigate, layoutId, onLogout }) {
                 >
                   <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-brand-gradient" />
                 </motion.span>
-              )}
+              ) : (
+                // Mobile drawer: static highlight. A shared-layout (layoutId) element inside the
+                // closing drawer kept its exit animation from finishing, leaving an invisible
+                // full-screen layer that swallowed every tap after switching modules.
+                <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-500/25 to-accent-500/10 border border-brand-500/30">
+                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-brand-gradient" />
+                </span>
+              ))}
               <Icon size={19} className={`relative shrink-0 ${isActive ? 'text-brand-300' : ''}`} />
               {!collapsed && <span className="relative truncate">{label}</span>}
             </>
@@ -91,6 +114,7 @@ export default function AdminLayout() {
   const current = NAV.find((n) => location.pathname.startsWith(n.to))
   const title = current?.label || 'Admin'
 
+  useEffect(() => { prefetchAdminPages() }, [])
   useEffect(() => { localStorage.setItem('suf_admin_sidebar', collapsed ? '1' : '0') }, [collapsed])
   useEffect(() => { setDrawer(false) }, [location.pathname])
   useEffect(() => { document.title = `${title} · SU.FRAMES Admin` }, [title])
@@ -104,6 +128,7 @@ export default function AdminLayout() {
   }, [drawer])
 
   const handleLogout = async () => {
+    setDrawer(false)
     await logout()
     toast.success('Signed out')
     navigate('/admin/login', { replace: true })
@@ -136,12 +161,16 @@ export default function AdminLayout() {
       {/* mobile drawer */}
       <AnimatePresence>
         {drawer && (
-          <div className="lg:hidden fixed inset-0 z-50">
-            <motion.div className="absolute inset-0 bg-black/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} />
+          <motion.div
+            key="admin-drawer"
+            className="lg:hidden fixed inset-0 z-50"
+            initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 1, pointerEvents: 'none', transition: { duration: 0.22 } }}
+          >
+            <motion.div className="absolute inset-0 bg-black/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={() => setDrawer(false)} />
             <motion.aside
               initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }}
-              transition={{ type: 'spring', stiffness: 420, damping: 40 }}
-              className="absolute inset-y-0 left-0 w-[82vw] max-w-[300px] flex flex-col glass-strong p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+              transition={{ type: 'tween', ease: [0.22, 1, 0.36, 1], duration: 0.22 }}
+              className="absolute inset-y-0 left-0 w-[82vw] max-w-[300px] flex flex-col bg-ink-900 border-r border-brand-300/15 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] will-change-transform"
             >
               <div className="flex items-center justify-between py-2">
                 <Brand />
@@ -149,9 +178,9 @@ export default function AdminLayout() {
                   <X size={20} />
                 </button>
               </div>
-              <NavList layoutId="admin-nav-mobile" onNavigate={() => setDrawer(false)} onLogout={handleLogout} />
+              <NavList onNavigate={() => setDrawer(false)} onLogout={handleLogout} />
             </motion.aside>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
 

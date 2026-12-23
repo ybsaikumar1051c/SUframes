@@ -16,9 +16,13 @@ import PageHeader from '../components/PageHeader'
 import StatusBadge from '../components/StatusBadge'
 import EmptyState from '../components/EmptyState'
 import AdminTable from '../components/AdminTable'
+import { trackCache } from '../hooks/useAdminData'
 import { StatusTabs, Pagination, SearchBox } from './Enquiries'
 
 const PAGE_SIZE = 20
+// Last results, kept while the admin app is open, so returning to this module is instant.
+const listCache = trackCache(new Map())
+const listKey = (status, q, page) => JSON.stringify([status, q, page])
 const CLOSED = ['completed', 'delivered', 'cancelled']
 const CURRENCIES = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'AUD', 'CAD', 'SGD']
 const isHttp = (u) => /^https?:\/\//i.test(String(u || '').trim())
@@ -122,7 +126,6 @@ function Timeline({ history }) {
 function SummaryTile({ icon: Icon, label, value, tone }) {
   return (
     <motion.div
-      layout
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       className="glass flex items-center gap-3 rounded-2xl p-4"
@@ -144,8 +147,10 @@ export default function Orders() {
   const [query, setQuery] = useState('')
   const q = useDebounced(query.trim())
   const [page, setPage] = useState(1)
-  const [data, setData] = useState({ items: [], total: 0 })
-  const [loading, setLoading] = useState(true)
+  const [data, setDataRaw] = useState(() => listCache.get(listKey('', '', 1)) || { items: [], total: 0 })
+  // Any local edit makes the saved lists stale; the next visit refetches them.
+  const setData = useCallback((v) => { listCache.clear(); setDataRaw(v) }, [])
+  const [loading, setLoading] = useState(() => !listCache.has(listKey('', '', 1)))
   const [services, setServices] = useState([])
   const reqId = useRef(0)
 
@@ -166,10 +171,14 @@ export default function Orders() {
 
   const load = useCallback(async () => {
     const id = ++reqId.current
-    setLoading(true)
+    const key = listKey(status, q, page)
+    if (listCache.has(key)) setDataRaw(listCache.get(key))
+    else setLoading(true)
     try {
       const res = await adminApi.orders.list({ status: status || undefined, q: q || undefined, page, page_size: PAGE_SIZE })
-      if (id === reqId.current) setData({ items: res?.items || [], total: res?.total || 0 })
+      const next = { items: res?.items || [], total: res?.total || 0 }
+      listCache.set(key, next)
+      if (id === reqId.current) setDataRaw(next)
     } catch (e) {
       if (id === reqId.current) toast.error(getErrorMessage(e))
     } finally {
