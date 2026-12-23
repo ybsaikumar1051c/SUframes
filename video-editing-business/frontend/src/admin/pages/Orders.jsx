@@ -98,7 +98,7 @@ function Timeline({ history }) {
           transition={{ delay: 0.1 + i * 0.07 }}
           className="relative pb-5 pl-6 last:pb-0"
         >
-          <span className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-ink-900 ${i === 0 ? 'bg-brand-400 shadow-[0_0_12px_rgba(168,85,247,0.8)]' : 'bg-white/40'}`} />
+          <span className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-ink-900 ${i === 0 ? 'bg-brand-400 shadow-[0_0_12px_rgba(228,191,95,0.8)]' : 'bg-white/40'}`} />
           <div className="flex flex-wrap items-center gap-2">
             {h.old_status && (
               <>

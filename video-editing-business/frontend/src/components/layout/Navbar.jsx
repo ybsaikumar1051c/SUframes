@@ -16,7 +16,7 @@ const LINKS = [
 ]
 
 export function BrandMark({ settings, size = 'h-9 w-9' }) {
-  const name = settings.business_name || 'SUframes'
+  const name = settings.business_name || 'SU.FRAMES'
   return (
     <span className="flex items-center gap-2.5 min-w-0">
       {settings.logo_url ? (
@@ -125,7 +125,7 @@ export default function Navbar() {
                   : 'h-16 sm:h-[72px] bg-transparent border border-transparent'
               }`}
             >
-              <Link to="/#home" onClick={navTo('/#home')} className="flex items-center min-h-[44px] min-w-0" aria-label={`${settings.business_name || 'SUframes'} home`}>
+              <Link to="/#home" onClick={navTo('/#home')} className="flex items-center min-h-[44px] min-w-0" aria-label={`${settings.business_name || 'SU.FRAMES'} home`}>
                 <BrandMark settings={settings} />
               </Link>
 

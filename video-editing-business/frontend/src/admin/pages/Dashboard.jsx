@@ -17,14 +17,14 @@ import Card from '../components/Card'
 import EmptyState from '../components/EmptyState'
 
 const STATUS_COLORS = {
-  new: '#60a5fa', contacted: '#22d3ee', quotation_sent: '#818cf8', in_progress: '#fbbf24', pending: '#facc15',
-  review: '#a78bfa', revision: '#fb923c', completed: '#34d399', delivered: '#2dd4bf', cancelled: '#fb7185',
+  new: '#f0d68a', contacted: '#c9935a', quotation_sent: '#e8c99a', in_progress: '#fbbf24', pending: '#facc15',
+  review: '#e4bf5f', revision: '#fb923c', completed: '#34d399', delivered: '#2dd4bf', cancelled: '#fb7185',
 }
 const tooltipStyle = {
   contentStyle: { background: 'rgba(17,17,28,0.95)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, color: '#fff', fontSize: 12 },
   labelStyle: { color: 'rgba(255,255,255,0.6)' },
   itemStyle: { color: '#fff' },
-  cursor: { fill: 'rgba(139,92,246,0.08)', stroke: 'rgba(139,92,246,0.4)' },
+  cursor: { fill: 'rgba(212,165,60,0.08)', stroke: 'rgba(212,165,60,0.4)' },
 }
 const axis = { stroke: 'rgba(255,255,255,0.35)', fontSize: 11, tickLine: false, axisLine: false }
 
@@ -88,11 +88,11 @@ export default function Dashboard() {
                 <AreaChart data={months} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="encGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.55} />
-                      <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#d4a53c" stopOpacity={0.55} />
+                      <stop offset="100%" stopColor="#b8862a" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="encStroke" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#a78bfa" /><stop offset="100%" stopColor="#60a5fa" />
+                      <stop offset="0%" stopColor="#e4bf5f" /><stop offset="100%" stopColor="#f0d68a" />
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
@@ -100,7 +100,7 @@ export default function Dashboard() {
                   <YAxis allowDecimals={false} width={36} {...axis} />
                   <Tooltip {...tooltipStyle} />
                   <Area type="monotone" dataKey="count" name="Enquiries" stroke="url(#encStroke)" strokeWidth={3} fill="url(#encGrad)"
-                    animationDuration={1200} dot={{ r: 3, fill: '#a78bfa', strokeWidth: 0 }} activeDot={{ r: 6 }} />
+                    animationDuration={1200} dot={{ r: 3, fill: '#e4bf5f', strokeWidth: 0 }} activeDot={{ r: 6 }} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -117,7 +117,7 @@ export default function Dashboard() {
                   <PieChart>
                     <Pie data={byStatus} dataKey="count" nameKey="name" innerRadius="62%" outerRadius="90%" paddingAngle={3}
                       stroke="none" animationDuration={1100} cornerRadius={6}>
-                      {byStatus.map((r) => <Cell key={r.status} fill={STATUS_COLORS[r.status] || '#8b5cf6'} />)}
+                      {byStatus.map((r) => <Cell key={r.status} fill={STATUS_COLORS[r.status] || '#d4a53c'} />)}
                     </Pie>
                     <Tooltip {...tooltipStyle} />
                   </PieChart>
@@ -151,7 +151,7 @@ export default function Dashboard() {
                   <YAxis allowDecimals={false} width={36} {...axis} />
                   <Tooltip {...tooltipStyle} />
                   <Bar dataKey="count" name="Orders" radius={[8, 8, 0, 0]} animationDuration={1100}>
-                    {orders.map((r) => <Cell key={r.status} fill={STATUS_COLORS[r.status] || '#8b5cf6'} />)}
+                    {orders.map((r) => <Cell key={r.status} fill={STATUS_COLORS[r.status] || '#d4a53c'} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>

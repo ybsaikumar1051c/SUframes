@@ -19,7 +19,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
               position="top-right"
               toastOptions={{
                 style: { background: '#11111c', color: '#fff', border: '1px solid rgba(255,255,255,0.1)' },
-                success: { iconTheme: { primary: '#8b5cf6', secondary: '#fff' } },
+                success: { iconTheme: { primary: '#d4a53c', secondary: '#fff' } },
               }}
             />
           </AuthProvider>

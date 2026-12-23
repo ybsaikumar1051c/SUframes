@@ -83,7 +83,7 @@ export default function AuthBackground() {
   )
 }
 
-/** Animated SUframes logo mark used on auth pages. */
+/** Animated SU.FRAMES logo mark used on auth pages. */
 export function LogoMark({ size = 56 }) {
   const reduce = useReducedMotion()
   return (

@@ -143,7 +143,7 @@ export default function Settings() {
           <motion.div {...fade(0)}>
             <Card title={<span className="inline-flex items-center gap-2"><Building2 className="h-4 w-4 text-brand-400" />Branding</span>}>
               <div className="grid gap-4 md:grid-cols-2">
-                <Input label="Business name" value={form.business_name} onChange={set('business_name')} required placeholder="SUframes" />
+                <Input label="Business name" value={form.business_name} onChange={set('business_name')} required placeholder="SU.FRAMES" />
                 <Input label="Tagline" value={form.tagline} onChange={set('tagline')} placeholder="Cinematic edits that convert" />
               </div>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -193,7 +193,7 @@ export default function Settings() {
               <div className="space-y-4">
                 <div>
                   <div className="flex items-center justify-between"><Label>SEO title</Label><Counter value={form.seo_title} max={60} /></div>
-                  <Input value={form.seo_title} onChange={set('seo_title')} placeholder="SUframes — Professional Video Editing" />
+                  <Input value={form.seo_title} onChange={set('seo_title')} placeholder="SU.FRAMES — Professional Video Editing" />
                 </div>
                 <div>
                   <div className="flex items-center justify-between"><Label>SEO description</Label><Counter value={form.seo_description} max={160} /></div>

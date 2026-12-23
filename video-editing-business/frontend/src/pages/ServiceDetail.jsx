@@ -93,7 +93,7 @@ export default function ServiceDetail() {
   const wa = whatsappLink(settings.whatsapp_number, `Hi! I'm interested in ${service.title}.`)
   const hasPrice = service.starting_price !== null && service.starting_price !== undefined && service.starting_price !== ''
   const desc = service.short_description || String(service.description || '').slice(0, 160)
-  const brand = settings.business_name || 'SUframes'
+  const brand = settings.business_name || 'SU.FRAMES'
 
   return (
     <article className="relative overflow-hidden">
@@ -266,8 +266,8 @@ export default function ServiceDetail() {
           <div className="relative overflow-hidden rounded-3xl bg-brand-gradient p-8 sm:p-12 text-center">
             <div className="absolute inset-0 bg-grid opacity-30" aria-hidden="true" />
             <h2 className="relative text-2xl sm:text-4xl font-bold">Ready to start your {service.title} project?</h2>
-            <p className="relative mt-3 text-white/85 max-w-xl mx-auto">Tell us about your video and get a quick response from our team.</p>
-            <Link to={orderTo} className="relative mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-white text-ink-950 font-semibold px-7 py-3 min-h-[44px] hover:scale-[1.03] active:scale-[0.98] transition-transform">
+            <p className="relative mt-3 text-ink-900/80 max-w-xl mx-auto">Tell us about your video and get a quick response from our team.</p>
+            <Link to={orderTo} className="relative mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-ink-950 text-brand-200 font-semibold px-7 py-3 min-h-[44px] hover:scale-[1.03] active:scale-[0.98] transition-transform">
               Order Now <ArrowRight size={16} />
             </Link>
           </div>

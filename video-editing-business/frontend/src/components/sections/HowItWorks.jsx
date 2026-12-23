@@ -48,7 +48,7 @@ export default function HowItWorks() {
             {!reduced && (
               <div className="absolute inset-0 overflow-hidden">
                 <motion.div className="absolute inset-0" animate={{ x: ['-5%', '100%'] }} transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut', repeatDelay: 0.6 }}>
-                  <span className="absolute -top-[5px] left-0 h-3 w-3 rounded-full bg-white shadow-[0_0_16px_4px_rgba(168,85,247,0.9)]" />
+                  <span className="absolute -top-[5px] left-0 h-3 w-3 rounded-full bg-white shadow-[0_0_16px_4px_rgba(228,191,95,0.9)]" />
                 </motion.div>
               </div>
             )}
@@ -61,7 +61,7 @@ export default function HowItWorks() {
             {!reduced && (
               <div className="absolute inset-0 overflow-hidden">
                 <motion.div className="absolute inset-0" animate={{ y: ['-5%', '100%'] }} transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut', repeatDelay: 0.6 }}>
-                  <span className="absolute -left-[5px] top-0 h-3 w-3 rounded-full bg-white shadow-[0_0_16px_4px_rgba(168,85,247,0.9)]" />
+                  <span className="absolute -left-[5px] top-0 h-3 w-3 rounded-full bg-white shadow-[0_0_16px_4px_rgba(228,191,95,0.9)]" />
                 </motion.div>
               </div>
             )}

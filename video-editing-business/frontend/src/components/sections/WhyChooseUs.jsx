@@ -49,7 +49,7 @@ function Card({ item, index, reduced }) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,0.18), transparent 45%)' }}
+        style={{ background: 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212,165,60,0.18), transparent 45%)' }}
       />
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-500/10 blur-3xl transition group-hover:bg-brand-500/25" />
       <div className={`relative flex h-full flex-col ${big ? 'justify-between gap-10' : 'gap-4'}`}>
@@ -77,7 +77,7 @@ export default function WhyChooseUs() {
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[min(90vw,800px)] -translate-x-1/2 rounded-full bg-brand-600/10 blur-[120px]" />
       <div className="container-x relative">
         <SectionHeading
-          eyebrow="Why SUframes"
+          eyebrow="Why SU.FRAMES"
           title={heading.title || 'Why Choose Us'}
           subtitle={heading.subtitle || 'Everything you need to turn raw footage into scroll-stopping stories.'}
         />

@@ -20,7 +20,7 @@ const linkCls = 'inline-flex min-h-[40px] items-center text-white/60 hover:text-
 
 export default function Footer() {
   const { settings, services } = useSite()
-  const name = settings.business_name || 'SUframes'
+  const name = settings.business_name || 'SU.FRAMES'
   const wa = whatsappLink(settings.whatsapp_number, settings.whatsapp_message)
   const socials = Array.isArray(settings.social_links) ? settings.social_links.filter((s) => s?.url) : []
   const year = new Date().getFullYear()

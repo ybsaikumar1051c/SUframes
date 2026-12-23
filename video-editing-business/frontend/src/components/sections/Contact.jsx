@@ -76,7 +76,7 @@ function SuccessPanel({ code, settings, onReset }) {
     () => Array.from({ length: 18 }, (_, i) => ({
       angle: (i / 18) * Math.PI * 2,
       dist: 70 + Math.random() * 60,
-      color: ['#a78bfa', '#60a5fa', '#f0abfc', '#ffffff'][i % 4],
+      color: ['#e4bf5f', '#f0d68a', '#f0abfc', '#ffffff'][i % 4],
       size: 4 + Math.random() * 5,
     })),
     [],
@@ -118,7 +118,7 @@ function SuccessPanel({ code, settings, onReset }) {
         <svg viewBox="0 0 96 96" className="h-24 w-24" aria-hidden="true">
           <defs>
             <linearGradient id="okgrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#8b5cf6" /><stop offset="100%" stopColor="#3b82f6" />
+              <stop offset="0%" stopColor="#d4a53c" /><stop offset="100%" stopColor="#b8862a" />
             </linearGradient>
           </defs>
           <motion.circle

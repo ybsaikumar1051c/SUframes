@@ -34,7 +34,7 @@ function Composition({ reduced }) {
   const bars = [40, 72, 55, 88, 64, 30, 76, 50, 92, 44, 68, 36]
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl glass">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(139,92,246,0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.3),transparent_55%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,165,60,0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(184,134,42,0.3),transparent_55%)]" />
       <div className="absolute inset-0 bg-grid opacity-50" aria-hidden="true" />
       {/* preview window */}
       <div className="absolute left-[8%] right-[8%] top-[10%] h-[48%] rounded-2xl border border-white/10 bg-ink-900/70 overflow-hidden">

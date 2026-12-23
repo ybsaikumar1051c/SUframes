@@ -297,7 +297,7 @@ export default function HomepageContent() {
               <Card title="Footer">
                 <div className="space-y-4">
                   <Textarea label="Footer description" rows={3} value={form.footer_description} onChange={set('footer_description')} />
-                  <Input label="Copyright line" value={form.footer_text} onChange={set('footer_text')} placeholder="© 2026 SUframes. All rights reserved." />
+                  <Input label="Copyright line" value={form.footer_text} onChange={set('footer_text')} placeholder="© 2026 SU.FRAMES. All rights reserved." />
                 </div>
               </Card>
             )}

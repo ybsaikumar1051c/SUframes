@@ -14,7 +14,7 @@ export default function ForgotPassword() {
   const [error, setError] = useState('')
   const [shake, setShake] = useState(0)
 
-  useEffect(() => { document.title = 'Forgot Password · SUframes' }, [])
+  useEffect(() => { document.title = 'Forgot Password · SU.FRAMES' }, [])
 
   const submit = async (e) => {
     e.preventDefault()

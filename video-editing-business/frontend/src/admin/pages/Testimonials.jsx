@@ -54,7 +54,7 @@ function Avatar({ t, className = 'h-12 w-12' }) {
   return t.avatar_url ? (
     <img src={t.avatar_url} alt="" loading="lazy" className={`${className} rounded-full object-cover border border-white/10`} />
   ) : (
-    <span className={`${className} grid place-items-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 font-semibold text-white`}>{initials(t.customer_name)}</span>
+    <span className={`${className} grid place-items-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 font-semibold text-ink-950`}>{initials(t.customer_name)}</span>
   )
 }
 

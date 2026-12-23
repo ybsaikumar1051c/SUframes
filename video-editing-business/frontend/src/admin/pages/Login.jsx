@@ -26,7 +26,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [shake, setShake] = useState(0)
 
-  useEffect(() => { document.title = 'Admin Login · SUframes' }, [])
+  useEffect(() => { document.title = 'Admin Login · SU.FRAMES' }, [])
 
   if (isAuthenticated) return <Navigate to={from} replace />
 
@@ -54,7 +54,7 @@ export default function Login() {
           <LogoMark />
           <motion.div variants={item} className="text-center mt-5">
             <h1 className="text-2xl sm:text-3xl font-bold">Welcome back</h1>
-            <p className="mt-1.5 text-sm text-white/55">Sign in to the <span className="text-gradient font-semibold">SUframes</span> studio dashboard</p>
+            <p className="mt-1.5 text-sm text-white/55">Sign in to the <span className="text-gradient font-semibold">SU.FRAMES</span> studio dashboard</p>
           </motion.div>
 
           <AnimatePresence>

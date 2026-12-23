@@ -22,7 +22,7 @@ function parse(text) {
 export function LegalPage({ title, text, fallback, eyebrow = 'Legal' }) {
   const { settings } = useSite()
   const blocks = parse(text && String(text).trim() ? text : fallback)
-  const name = settings.business_name || 'SUframes'
+  const name = settings.business_name || 'SU.FRAMES'
   return (
     <div className="relative overflow-hidden">
       <Helmet>

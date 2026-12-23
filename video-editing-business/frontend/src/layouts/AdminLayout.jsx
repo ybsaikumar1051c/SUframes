@@ -93,7 +93,7 @@ export default function AdminLayout() {
 
   useEffect(() => { localStorage.setItem('suf_admin_sidebar', collapsed ? '1' : '0') }, [collapsed])
   useEffect(() => { setDrawer(false) }, [location.pathname])
-  useEffect(() => { document.title = `${title} · SUframes Admin` }, [title])
+  useEffect(() => { document.title = `${title} · SU.FRAMES Admin` }, [title])
   useEffect(() => {
     if (!drawer) return undefined
     const prev = document.body.style.overflow

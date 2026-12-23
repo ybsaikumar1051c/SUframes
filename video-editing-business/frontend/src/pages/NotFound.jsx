@@ -17,7 +17,7 @@ export default function NotFound() {
   const glitch = reduced ? undefined : { x: [0, -3, 3, -1, 0, 0, 0], opacity: [0.8, 0.6, 0.8, 0.7, 0.8, 0.8, 0.8] }
   return (
     <div className="relative grid min-h-[80vh] place-items-center overflow-hidden px-4 pt-28 pb-20">
-      <Helmet><title>Page not found | SUframes</title><meta name="robots" content="noindex" /></Helmet>
+      <Helmet><title>Page not found | SU.FRAMES</title><meta name="robots" content="noindex" /></Helmet>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid mask-fade-b opacity-60" />
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-80 w-[min(90vw,640px)] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[120px]" />
 

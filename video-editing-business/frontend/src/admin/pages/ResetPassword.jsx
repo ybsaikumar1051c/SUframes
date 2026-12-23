@@ -18,7 +18,7 @@ export default function ResetPassword() {
   const [error, setError] = useState(token ? '' : 'This reset link is invalid or missing a token.')
   const [shake, setShake] = useState(0)
 
-  useEffect(() => { document.title = 'Reset Password · SUframes' }, [])
+  useEffect(() => { document.title = 'Reset Password · SU.FRAMES' }, [])
 
   const fail = (m) => { setError(m); setShake((s) => s + 1) }
   const submit = async (e) => {

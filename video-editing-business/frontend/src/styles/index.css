@@ -5,9 +5,11 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { @apply bg-ink-950 text-white font-sans overflow-x-hidden; }
-  h1, h2, h3, h4 { @apply font-display tracking-tight; }
-  ::selection { background: rgba(139, 92, 246, 0.45); }
+  body { @apply bg-ink-950 text-white font-sans font-light overflow-x-hidden; }
+  body { background-image: radial-gradient(ellipse at top, rgba(212,165,60,0.06), transparent 60%); }
+  h1, h2, h3, h4 { @apply font-display font-semibold tracking-normal; }
+  strong, b { @apply font-semibold; }
+  ::selection { background: rgba(212,165,60,0.4); color: #fff; }
   *:focus-visible { @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-ink-950; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: #0a0a12; }
@@ -18,13 +20,14 @@
 @layer components {
   .container-x { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
   .section-y { @apply py-20 md:py-28; }
-  .glass { @apply bg-white/[0.04] backdrop-blur-xl border border-white/10; }
-  .glass-strong { @apply bg-ink-800/80 backdrop-blur-2xl border border-white/10; }
-  .text-gradient { @apply bg-gradient-to-r from-brand-400 via-indigo-400 to-accent-400 bg-clip-text text-transparent; }
-  .glow-border { box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 0 30px -8px rgba(139, 92, 246, 0.55); }
+  .glass { @apply bg-white/[0.035] backdrop-blur-xl border border-brand-300/10; }
+  .glass-strong { @apply bg-ink-800/85 backdrop-blur-2xl border border-brand-300/15; }
+  .text-gradient { @apply bg-gradient-to-r from-brand-200 via-brand-400 to-brand-600 bg-clip-text text-transparent; }
+  .text-gold { @apply bg-gradient-to-b from-brand-200 via-brand-400 to-brand-600 bg-clip-text text-transparent; }
+  .glow-border { box-shadow: 0 0 0 1px rgba(212,165,60,0.35), 0 0 30px -8px rgba(212,165,60,0.45); }
   .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-glow; }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-[44px] font-semibold text-white
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-[44px] font-semibold tracking-wide text-ink-950
            bg-brand-gradient bg-[length:200%_200%] shadow-glow transition-all duration-300
            hover:bg-[position:100%_50%] hover:shadow-glow-lg active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed;
   }
@@ -61,3 +64,7 @@
 
 /* Fixed navbar offset for anchor navigation */
 section[id] { scroll-margin-top: 5rem; }
+
+/* Gold surfaces carry dark ink for contrast */
+.bg-brand-gradient { color: #0b0a08; }
+.bg-brand-gradient .text-white:not([class*="bg-ink"] .text-white) { color: #0b0a08; }

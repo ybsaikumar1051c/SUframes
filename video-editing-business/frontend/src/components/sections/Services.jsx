@@ -42,7 +42,7 @@ export function ServiceCard({ service, index = 0, currency }) {
   const gy = useMotionValue(50)
   const srx = useSpring(rx, { stiffness: 200, damping: 20 })
   const sry = useSpring(ry, { stiffness: 200, damping: 20 })
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgba(139,92,246,0.22), transparent 45%)`
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgba(212,165,60,0.22), transparent 45%)`
   const border = useMotionTemplate`radial-gradient(260px circle at ${gx}% ${gy}%, rgba(167,139,250,0.9), transparent 60%)`
 
   const onMove = (e) => {

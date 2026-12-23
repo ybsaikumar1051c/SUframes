@@ -48,7 +48,7 @@ function ReorderRow({ v, index }) {
       dragListener={false}
       dragControls={controls}
       className="glass flex select-none items-center gap-3 rounded-xl p-2 pr-3"
-      whileDrag={{ scale: 1.02, boxShadow: '0 10px 40px -10px rgba(139,92,246,0.6)', zIndex: 10 }}
+      whileDrag={{ scale: 1.02, boxShadow: '0 10px 40px -10px rgba(212,165,60,0.6)', zIndex: 10 }}
     >
       <button
         type="button"

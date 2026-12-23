@@ -65,7 +65,7 @@ function Timeline({ status, reduced }) {
         />
         <div aria-hidden="true" className="absolute left-[10%] right-[10%] top-[21px] hidden h-0.5 md:block">
           <motion.div
-            className="h-full bg-gradient-to-r from-brand-500 to-accent-400 shadow-[0_0_12px_rgba(139,92,246,0.8)]"
+            className="h-full bg-gradient-to-r from-brand-500 to-accent-400 shadow-[0_0_12px_rgba(212,165,60,0.8)]"
             initial={{ width: 0 }}
             animate={{ width: `${pct}%` }}
             transition={{ duration: reduced ? 0 : 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
@@ -94,7 +94,7 @@ function Timeline({ status, reduced }) {
                   />
                 )}
                 <span className={`relative grid h-11 w-11 place-items-center rounded-full border transition ${
-                  done || current ? 'border-transparent bg-brand-gradient text-white shadow-glow' : 'border-white/15 bg-ink-800 text-white/40'
+                  done || current ? 'border-transparent bg-brand-gradient text-ink-950 shadow-glow' : 'border-white/15 bg-ink-800 text-white/40'
                 }`}>
                   {done ? <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> : <Icon className="h-5 w-5" aria-hidden="true" />}
                 </span>
@@ -365,7 +365,7 @@ export default function TrackRequest() {
 
   return (
     <div className="relative overflow-hidden">
-      <Helmet><title>Track Your Request | SUframes</title></Helmet>
+      <Helmet><title>Track Your Request | SU.FRAMES</title></Helmet>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid mask-fade-b opacity-60" />
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-10 h-[400px] w-[min(95vw,800px)] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[120px]" />
       <div className="container-x relative pt-28 sm:pt-32 pb-20 md:pb-28">

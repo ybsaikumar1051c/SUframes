@@ -19,7 +19,7 @@ export default function PublicLayout() {
     window.scrollTo({ top: 0 })
   }, [pathname, hash])
 
-  const title = settings.seo_title || 'SUframes | Professional Video Editing Services'
+  const title = settings.seo_title || 'SU.FRAMES | Professional Video Editing Services'
   const desc = settings.seo_description || 'Professional video editing that makes your content stand out.'
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-hidden">

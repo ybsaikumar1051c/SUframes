@@ -141,7 +141,7 @@ export default function ContactSettings() {
                     </a>
                   )}
                 </div>
-                <Textarea label="Prefilled message" rows={3} value={form.whatsapp_message} onChange={set('whatsapp_message')} placeholder="Hi SUframes! I'd like to get a video edited." />
+                <Textarea label="Prefilled message" rows={3} value={form.whatsapp_message} onChange={set('whatsapp_message')} placeholder="Hi SU.FRAMES! I'd like to get a video edited." />
               </div>
             </Card>
           </motion.div>
