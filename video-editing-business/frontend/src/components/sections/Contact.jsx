@@ -276,15 +276,15 @@ export default function Contact() {
           subtitle={settings.contact_subtitle || heading.subtitle || 'Tell us about your project and get a free quote within hours.'}
         />
 
-        <div className="grid gap-8 lg:grid-cols-5 lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-10">
           {/* Left: contact info */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="min-w-0 lg:col-span-2 space-y-4">
             <motion.div
               variants={staggerContainer(0.08)}
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
-              className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1"
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1"
             >
               {cards.map(({ icon: Icon, label, value, href, external }) => {
                 const inner = (
@@ -294,13 +294,13 @@ export default function Contact() {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-xs uppercase tracking-wider text-white/45">{label}</span>
-                      <span className="block break-words text-white/90 font-medium">{value}</span>
+                      <span className="block break-words [overflow-wrap:anywhere] text-white/90 font-medium">{value}</span>
                     </span>
                   </>
                 )
                 const cls = 'group flex items-center gap-4 rounded-2xl glass p-4 min-h-[72px] transition hover:border-brand-500/40 hover:bg-white/[0.06]'
                 return (
-                  <motion.div key={label} variants={staggerItem}>
+                  <motion.div key={label} variants={staggerItem} className="min-w-0">
                     {href ? (
                       <a href={href} className={cls} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{inner}</a>
                     ) : (
@@ -341,7 +341,7 @@ export default function Contact() {
           </div>
 
           {/* Right: form */}
-          <Reveal direction="right" className="lg:col-span-3">
+          <Reveal direction="right" className="min-w-0 lg:col-span-3">
             <div ref={formTop} className="relative scroll-mt-24 rounded-3xl glass p-5 sm:p-8">
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-brand-400 to-transparent" />
               <AnimatePresence mode="wait">

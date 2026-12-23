@@ -117,7 +117,7 @@ function Info({ icon: Icon, label, children }) {
       <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" aria-hidden="true" />
       <div className="min-w-0">
         <div className="text-xs uppercase tracking-wider text-white/45">{label}</div>
-        <div className="mt-1 break-words text-white/90">{children}</div>
+        <div className="mt-1 break-words [overflow-wrap:anywhere] text-white/90">{children}</div>
       </div>
     </div>
   )
