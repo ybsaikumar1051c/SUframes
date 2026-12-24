@@ -92,9 +92,9 @@ r.post('/admin/email/test', requireAdmin, async (c) => {
   const admin = c.get('admin');
   const st = await getAllSettings(getSql(c)).catch(() => ({}));
   const sample = {
-    id: 0, tracking_code: 'SUF-TEST01', name: admin?.name || 'Test Customer', email: admin?.email,
-    whatsapp: st.whatsapp_number || '', service_name: 'Instagram Reels Editing', video_duration: '2 min raw → 30s reel',
-    requirements: 'This is a test email from the admin panel.', attachments: [],
+    id: 0, tracking_code: 'SUF-' + Math.random().toString(36).slice(2, 8).toUpperCase(), name: admin?.name || 'Customer', email: admin?.email,
+    whatsapp: st.whatsapp_number || '', service_name: 'Instagram Reels Editing', video_duration: '2 minutes of raw footage for a 30 second reel',
+    requirements: 'Please edit my travel footage into an Instagram reel with captions, smooth transitions and trending music.', attachments: [],
   };
   const [toAdmin, toCustomer] = await Promise.all([
     notifyAdminNewEnquiry({ ...env, ADMIN_NOTIFY_EMAIL: admin?.email }, sample, st),

@@ -19,10 +19,23 @@ function parseAddress(s) {
   return m ? { name: m[1].replace(/^"|"$/g, '') || undefined, email: m[2] } : { email: String(s || '').trim() };
 }
 
+/*
+ * Sender display name. A name that looks like a domain ("SU.FRAMES") but is sent from
+ * gmail.com reads as spoofing to spam filters, so dots are replaced with spaces.
+ */
+const displayName = (name) => String(name || 'SU FRAMES').replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Hostname we greet the SMTP server with; the library default "[127.0.0.1]" is a spam signal. */
+const ehloName = (env) => {
+  try { return new URL(env.FRONTEND_URL).hostname; } catch { return 'suframes.vercel.app'; }
+};
+
 async function sendViaSmtp(env, { to, subject, html, text, replyTo, fromName }) {
   const { WorkerMailer } = await import('worker-mailer');
   const port = Number(env.SMTP_PORT || 465);
-  const from = { name: fromName || parseAddress(env.MAIL_FROM).name || 'SU.FRAMES', email: env.SMTP_USER };
+  const from = { name: displayName(fromName || parseAddress(env.MAIL_FROM).name), email: env.SMTP_USER };
+  // Reply-To equal to the sender adds nothing and is a mild spam signal.
+  const reply = replyTo && String(replyTo).toLowerCase() !== String(env.SMTP_USER).toLowerCase() ? replyTo : undefined;
   await WorkerMailer.send(
     {
       host: env.SMTP_HOST || 'smtp.gmail.com',
@@ -31,10 +44,11 @@ async function sendViaSmtp(env, { to, subject, html, text, replyTo, fromName }) 
       startTls: port !== 465,
       credentials: { username: env.SMTP_USER, password: String(env.SMTP_PASS).replace(/\s+/g, '') },
       authType: 'plain',
+      name: ehloName(env),
       socketTimeoutMs: 15000,
       responseTimeoutMs: 15000,
     },
-    { from, to, subject, html, text, ...(replyTo ? { reply: replyTo } : {}) },
+    { from, to, subject, html, text, ...(reply ? { reply } : {}) },
   );
 }
 
@@ -44,7 +58,7 @@ async function sendViaResend(env, { to, subject, html, text, replyTo, fromName }
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: `${fromName || base.name || 'SU.FRAMES'} <${base.email}>`,
+      from: `${displayName(fromName || base.name)} <${base.email}>`,
       to: Array.isArray(to) ? to : [to],
       subject,
       html,
