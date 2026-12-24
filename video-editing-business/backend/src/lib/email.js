@@ -115,6 +115,14 @@ const row = (label, value) =>
   `<tr><td style="padding:8px 12px;color:#9a917f;vertical-align:top;white-space:nowrap"><b>${escapeHtml(label)}</b></td>` +
   `<td style="padding:8px 12px;white-space:pre-wrap;color:#e9e4d8">${escapeHtml(value || '-')}</td></tr>`;
 
+const money = (amount, settings = {}) => {
+  if (amount === null || amount === undefined || amount === '') return null;
+  const n = Number(amount);
+  if (!Number.isFinite(n)) return null;
+  const symbol = typeof settings.currency_symbol === 'string' && settings.currency_symbol ? settings.currency_symbol : '₹';
+  return `${symbol}${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+};
+
 const waLink = (num) => {
   const d = String(num || '').replace(/\D/g, '');
   return d ? `https://wa.me/${d}` : null;
@@ -140,6 +148,7 @@ export async function notifyAdminNewEnquiry(env, enquiry, settings = {}) {
       ${row('Service', e.service_name)}
       ${row('Video duration', e.video_duration)}
       ${row('Expected delivery', e.expected_delivery)}
+      ${row("Customer's budget", money(e.budget, settings) ? `${money(e.budget, settings)} (customer's offer)` : 'Not given')}
       ${row('Reference URL', e.reference_url)}
       ${row('Requirements', e.requirements)}
       ${row('Attachments', attachments.map((a) => a.url).join('\n'))}
@@ -154,38 +163,60 @@ export async function notifyAdminNewEnquiry(env, enquiry, settings = {}) {
     replyTo: e.email || undefined,
     subject: `New request ${e.tracking_code || ''} - ${e.name || ''}`.trim(),
     html: layout(`New request ${e.tracking_code || ''}`, body, settings.business_name),
-    text: `New request ${e.tracking_code}\nName: ${e.name}\nEmail: ${e.email}\nWhatsApp: ${e.whatsapp}\nService: ${e.service_name || '-'}\n\n${e.requirements || ''}`,
+    text: `New request ${e.tracking_code}\nName: ${e.name}\nEmail: ${e.email}\nWhatsApp: ${e.whatsapp}\nService: ${e.service_name || '-'}\nCustomer's budget: ${money(e.budget, settings) || 'Not given'}\n\n${e.requirements || ''}`,
   });
 }
 
-/** Confirmation email to the customer, with their tracking code. */
+/**
+ * Confirmation email to the customer.
+ * Deliberately written like a plain personal reply: spam filters score designed
+ * "your tracking code + big Track button + link" emails like delivery scams, so this
+ * uses simple text, one link whose visible text matches its address, no button,
+ * and a personal subject line.
+ */
 export async function sendCustomerConfirmation(env, enquiry, settings = {}) {
   const e = enquiry || {};
   if (!e.email) return false;
   const business = settings.business_name || 'SU.FRAMES';
-  const trackUrl = env?.FRONTEND_URL
-    ? `${env.FRONTEND_URL}/track?code=${encodeURIComponent(e.tracking_code || '')}`
-    : null;
-  const studioWa = waLink(settings.whatsapp_number);
+  const firstName = String(e.name || '').trim().split(/\s+/)[0] || 'there';
+  const site = env?.FRONTEND_URL || '';
+  const siteHost = (() => { try { return new URL(site).host; } catch { return ''; } })();
+  const trackUrl = site ? `${site}/track?code=${encodeURIComponent(e.tracking_code || '')}` : '';
+  const phone = typeof settings.phone === 'string' && settings.phone.trim()
+    ? settings.phone.trim()
+    : settings.whatsapp_number ? `+${String(settings.whatsapp_number).replace(/\D/g, '')}` : '';
   const replyTo = env?.ADMIN_NOTIFY_EMAIL || (typeof settings.email === 'string' ? settings.email : undefined);
-  const body = `
-    <p style="margin:0 0 16px;color:#c9c1b0">Hi ${escapeHtml(e.name || 'there')},</p>
-    <p style="margin:0 0 20px;color:#c9c1b0">Thanks for reaching out! We have received your request${e.service_name ? ` for <b style="color:#fff">${escapeHtml(e.service_name)}</b>` : ''} and will get back to you shortly with a quote.</p>
-    <div style="margin:0 0 20px;padding:18px;border:1px solid ${GOLD}55;background:${GOLD}14;border-radius:12px;text-align:center">
-      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9a917f">Your tracking code</div>
-      <div style="margin-top:6px;font-family:'Courier New',monospace;font-size:28px;font-weight:bold;letter-spacing:3px;color:${GOLD}">${escapeHtml(e.tracking_code)}</div>
-    </div>
-    <p style="margin:0 0 20px;color:#c9c1b0">Use this code with your email address to check progress or update your request at any time.</p>
-    <p style="margin:0 0 8px">${trackUrl ? button(trackUrl, 'Track your request') : ''}</p>
-    ${studioWa ? `<p style="margin:20px 0 0;color:#c9c1b0">Need to talk sooner? <a href="${studioWa}" style="color:${GOLD}">Message us on WhatsApp</a>.</p>` : ''}
-    <p style="margin:24px 0 0;color:#c9c1b0">- Team ${escapeHtml(business)}</p>`;
+  const about = e.service_name ? ` about ${escapeHtml(e.service_name)}` : '';
+
+  const html = `<!doctype html><html><body style="margin:0;padding:16px;background:#ffffff">
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222222;max-width:560px">
+<p style="margin:0 0 14px">Hi ${escapeHtml(firstName)},</p>
+<p style="margin:0 0 14px">Thank you for contacting ${escapeHtml(business)}${about}. We have received your details and will get back to you within a few hours with a quote.</p>
+<p style="margin:0 0 14px">Your reference number is <b>${escapeHtml(e.tracking_code)}</b>.${trackUrl ? ` You can check the status of your request any time at <a href="${escapeHtml(trackUrl)}" style="color:#8f6620">${escapeHtml(siteHost)}</a> using this number and your email address.` : ''}</p>
+<p style="margin:0 0 14px">If you would like to talk sooner, just reply to this email${phone ? ` or message us on WhatsApp at ${escapeHtml(phone)}` : ''}.</p>
+<p style="margin:0">Thanks,<br>Team ${escapeHtml(business)}</p>
+</div></body></html>`;
+
+  const text = [
+    `Hi ${firstName},`,
+    '',
+    `Thank you for contacting ${business}${e.service_name ? ` about ${e.service_name}` : ''}. We have received your details and will get back to you within a few hours with a quote.`,
+    '',
+    `Your reference number is ${e.tracking_code}.${trackUrl ? ` You can check the status of your request any time at ${trackUrl} using this number and your email address.` : ''}`,
+    '',
+    `If you would like to talk sooner, just reply to this email${phone ? ` or message us on WhatsApp at ${phone}` : ''}.`,
+    '',
+    'Thanks,',
+    `Team ${business}`,
+  ].join('\n');
+
   return sendEmail(env, {
     to: e.email,
     replyTo,
     fromName: business,
-    subject: `We received your request (${e.tracking_code}) - ${business}`,
-    html: layout('Request received', body, business),
-    text: `Hi ${e.name || 'there'},\n\nThanks! We received your request and will get back to you shortly.\n\nYour tracking code: ${e.tracking_code}\n${trackUrl ? `Track it here: ${trackUrl}\n` : ''}\n- Team ${business}`,
+    subject: `Thanks for contacting ${business}, ${firstName}`,
+    html,
+    text,
   });
 }
 

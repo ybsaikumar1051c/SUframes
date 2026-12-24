@@ -38,7 +38,7 @@ All objects include `id`, `created_at`, `updated_at` (ISO strings) unless noted.
 - **PortfolioVideo**: id, title, description, category_id, category: {id,name,slug}|null, video_url, video_public_id, thumbnail_url, thumbnail_public_id, duration_seconds, aspect_ratio, is_featured, is_active, sort_order
 - **Testimonial**: id, customer_name, customer_role, avatar_url, rating, review, is_featured, is_active, sort_order
 - **SocialLink**: id, platform, label, url, sort_order, is_active
-- **Enquiry**: id, tracking_code, name, email, whatsapp, service_id, service_name, video_duration, requirements, reference_url, expected_delivery (YYYY-MM-DD|null), attachments: [{url, public_id, name, resource_type}], status, admin_notes, created_at, updated_at
+- **Enquiry**: id, tracking_code, name, email, whatsapp, service_id, service_name, video_duration, requirements, reference_url, expected_delivery (YYYY-MM-DD|null), budget (number|null: amount the customer offers to pay; optional on submit and on tracked edit), attachments: [{url, public_id, name, resource_type}], status, admin_notes, created_at, updated_at
 - **Order**: id, enquiry_id, customer_name, customer_email, customer_whatsapp, service_id, service_name, agreed_amount, advance_paid, remaining_amount, currency, deadline, status, delivery_link, admin_notes, created_at, updated_at; detail endpoint adds `history: [{id, old_status, new_status, note, changed_by, created_at}]`
 - **Admin profile**: id, email, name, phone, avatar_url, last_login_at, created_at
 - **Settings**: flat object of keys (see below). `GET /api/settings` returns `{...settings, "social_links": SocialLink[] (active only, sorted)}`.

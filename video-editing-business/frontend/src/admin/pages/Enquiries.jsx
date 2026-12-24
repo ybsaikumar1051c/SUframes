@@ -4,11 +4,11 @@ import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import {
   Search, X, Mail, Phone, MessageCircle, Copy, Check, ExternalLink, Trash2, ArrowRightLeft,
-  Paperclip, Calendar, Clock, Film, FileText, Inbox, ChevronLeft, ChevronRight, Save, Link2,
+  Paperclip, Calendar, Clock, Film, FileText, Inbox, ChevronLeft, ChevronRight, Save, Link2, Wallet,
 } from 'lucide-react'
 import adminApi from '../../services/adminApi'
 import { getErrorMessage } from '../../services/api'
-import { formatDate, formatDateTime, statusLabel, ENQUIRY_STATUSES, whatsappLink } from '../../services/format'
+import { formatDate, formatDateTime, formatPrice, statusLabel, ENQUIRY_STATUSES, whatsappLink } from '../../services/format'
 import Modal from '../components/Modal'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { Textarea, Select } from '../components/FormField'
@@ -345,6 +345,7 @@ export default function Enquiries() {
         ),
       },
       { key: 'service_name', header: 'Service', render: (r) => <span className="text-white/80">{r.service_name || '—'}</span>, hideOnMobile: true },
+      { key: 'budget', header: 'Budget', render: (r) => (r.budget != null ? <span className="font-medium text-brand-300">{formatPrice(r.budget, 'INR')}</span> : <span className="text-white/30">—</span>), hideOnMobile: true },
       { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
       { key: 'created_at', header: 'Received', render: (r) => <span className="text-white/60">{formatDate(r.created_at)}</span>, hideOnMobile: true },
       { key: 'expected_delivery', header: 'Expected', render: (r) => <span className="text-white/60">{formatDate(r.expected_delivery)}</span>, hideOnMobile: true },
@@ -460,6 +461,7 @@ export default function Enquiries() {
               <InfoRow icon={Film} label="Service">{s.service_name || '—'}</InfoRow>
               <InfoRow icon={Clock} label="Video duration">{s.video_duration || '—'}</InfoRow>
               <InfoRow icon={Calendar} label="Expected delivery">{formatDate(s.expected_delivery)}</InfoRow>
+              <InfoRow icon={Wallet} label="Customer's budget">{s.budget != null ? <span className="font-semibold text-brand-300">{formatPrice(s.budget, 'INR')}</span> : 'Not given'}</InfoRow>
               <InfoRow icon={Link2} label="Reference">
                 {isHttp(s.reference_url) ? (
                   <a href={s.reference_url.trim()} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1 text-brand-400 hover:underline">

@@ -11,7 +11,7 @@ import Reveal, { staggerContainer, staggerItem } from '../ui/Reveal'
 import Spinner from '../ui/Spinner'
 import publicApi from '../../services/publicApi'
 import { getErrorMessage } from '../../services/api'
-import { whatsappLink } from '../../services/format'
+import { formatPrice, whatsappLink } from '../../services/format'
 import useReducedEffects from '../../hooks/useReducedEffects'
 
 const MAX_FILES = 3
@@ -27,7 +27,7 @@ const todayStr = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-const EMPTY = { name: '', email: '', whatsapp: '', service_id: '', video_duration: '', requirements: '', reference_url: '', expected_delivery: '', website: '' }
+const EMPTY = { name: '', email: '', whatsapp: '', service_id: '', video_duration: '', requirements: '', reference_url: '', expected_delivery: '', budget: '', website: '' }
 
 function validate(f) {
   const e = {}
@@ -38,6 +38,8 @@ function validate(f) {
   if (f.requirements.trim().length < 10) e.requirements = 'Please describe your requirements (at least 10 characters).'
   if (f.reference_url.trim() && !URL_RE.test(f.reference_url.trim())) e.reference_url = 'Please enter a valid URL starting with http:// or https://'
   if (f.expected_delivery && f.expected_delivery < todayStr()) e.expected_delivery = 'Delivery date cannot be in the past.'
+  const budget = String(f.budget || '').replace(/[,\s]/g, '')
+  if (budget && (!/^\d+(\.\d{1,2})?$/.test(budget) || Number(budget) > 10000000)) e.budget = 'Enter an amount in numbers, e.g. 1500.'
   return e
 }
 
@@ -232,6 +234,8 @@ export default function Contact() {
     fd.append('requirements', form.requirements.trim())
     if (form.reference_url.trim()) fd.append('reference_url', form.reference_url.trim())
     if (form.expected_delivery) fd.append('expected_delivery', form.expected_delivery)
+    const budget = String(form.budget || '').replace(/[,\s]/g, '')
+    if (budget) fd.append('budget', budget)
     fd.append('website', form.website)
     files.forEach((f) => fd.append('files', f))
 
@@ -398,6 +402,26 @@ export default function Contact() {
                         <input id="c-expected_delivery" name="expected_delivery" type="date" min={todayStr()} className={`${inputCls('expected_delivery')} [color-scheme:dark]`} value={form.expected_delivery} onChange={set('expected_delivery')} {...err('expected_delivery')} />
                       </Field>
                     </div>
+
+                    <Field id="c-budget" label={<>Your budget <span className="font-normal text-white/40">(optional)</span></>} error={errors.budget}>
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/50" aria-hidden="true">{settings.currency_symbol || '₹'}</span>
+                        <input
+                          id="c-budget" name="budget" type="text" inputMode="decimal" autoComplete="off" maxLength={12}
+                          className={`${inputCls('budget')} pl-9`}
+                          value={form.budget}
+                          onChange={(e) => { const v = e.target.value.replace(/[^\d.,]/g, ''); setForm((f) => ({ ...f, budget: v })); if (errors.budget) setErrors((x) => ({ ...x, budget: undefined })) }}
+                          placeholder={activePkg ? 'Enter the amount you would like to pay' : 'e.g. 1500'}
+                          aria-describedby="c-budget-hint"
+                          {...err('budget')}
+                        />
+                      </div>
+                      <p id="c-budget-hint" className="mt-1.5 text-xs text-white/45">
+                        {activePkg
+                          ? <>Package price is <span className="text-white/70">{formatPrice(activePkg.final_price ?? activePkg.price, activePkg.currency || settings.currency || 'INR')}</span>. Not comfortable with it? Tell us what you would like to pay and we will try to work with it.</>
+                          : 'Not sure about our prices? Tell us what you would like to pay and we will try to work with it.'}
+                      </p>
+                    </Field>
 
                     <Field id="c-requirements" label="Project requirements" required error={errors.requirements}>
                       <textarea

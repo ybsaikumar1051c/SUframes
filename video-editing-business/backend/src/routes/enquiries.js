@@ -61,6 +61,13 @@ const optionalDate = z
   )
   .optional();
 
+const optionalBudget = z
+  .preprocess(
+    (v) => (typeof v === 'string' ? v.replace(/[,\s₹]/g, '') : v),
+    z.preprocess(emptyToNull, z.coerce.number({ invalid_type_error: 'Enter a valid amount' }).min(0, 'Amount cannot be negative').max(10000000, 'Amount is too large').nullable()),
+  )
+  .optional();
+
 const optionalText = (max) =>
   z.preprocess(emptyToNull, z.string().trim().max(max).nullable()).optional();
 
@@ -84,6 +91,7 @@ const enquirySchema = z.object({
   requirements: requirementsSchema,
   reference_url: optionalUrl,
   expected_delivery: optionalDate,
+  budget: optionalBudget,
 });
 
 const trackSchema = z.object({
@@ -96,6 +104,7 @@ const trackUpdateSchema = trackSchema.extend({
   reference_url: optionalUrl,
   expected_delivery: optionalDate,
   video_duration: optionalText(80),
+  budget: optionalBudget,
 });
 
 const adminUpdateSchema = z.object({
@@ -167,6 +176,7 @@ function trackResponse(enquiryRow, orderRow) {
     requirements: e.requirements,
     reference_url: e.reference_url,
     expected_delivery: e.expected_delivery,
+    budget: e.budget,
     status: e.status,
     created_at: e.created_at,
     updated_at: e.updated_at,
@@ -209,7 +219,7 @@ r.post('/enquiries', rateLimit({ name: 'enquiry', key: 'enquiry', limit: 5, wind
   }
 
   const fields = {};
-  for (const k of ['name', 'email', 'whatsapp', 'service_id', 'service_name', 'video_duration', 'requirements', 'reference_url', 'expected_delivery']) {
+  for (const k of ['name', 'email', 'whatsapp', 'service_id', 'service_name', 'video_duration', 'requirements', 'reference_url', 'expected_delivery', 'budget']) {
     const v = firstValue(body[k]);
     if (v !== undefined) fields[k] = v;
   }
@@ -262,12 +272,12 @@ r.post('/enquiries', rateLimit({ name: 'enquiry', key: 'enquiry', limit: 5, wind
       [row] = await sql`
         insert into enquiries (
           name, email, whatsapp, service_id, service_name, video_duration, requirements,
-          reference_url, expected_delivery, attachments, ip_address, tracking_code
+          reference_url, expected_delivery, attachments, ip_address, tracking_code, budget
         ) values (
           ${data.name}, ${data.email}, ${data.whatsapp}, ${serviceId}, ${serviceName},
           ${data.video_duration ?? null}, ${data.requirements}, ${data.reference_url ?? null},
           ${data.expected_delivery ?? null}, ${JSON.stringify(attachments)}::jsonb,
-          ${ip ? ip.slice(0, 64) : null}, ${code}
+          ${ip ? ip.slice(0, 64) : null}, ${code}, ${data.budget ?? null}
         ) returning *`;
       break;
     } catch (err) {

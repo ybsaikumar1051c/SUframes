@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import toast from 'react-hot-toast'
 import {
   Search, Mail, Hash, Inbox, PhoneCall, FileText, Scissors, CheckCircle2, XCircle, Pencil, X, Save,
-  Calendar, Clock, Link2, Download, ArrowLeft, Film, AlertCircle, RefreshCw,
+  Calendar, Clock, Link2, Download, ArrowLeft, Film, AlertCircle, RefreshCw, Wallet,
 } from 'lucide-react'
 import { trackApi } from '../services/publicApi'
 import { getErrorMessage } from '../services/api'
@@ -129,6 +129,7 @@ function EditForm({ data, email, onDone, onCancel }) {
     reference_url: data.reference_url || '',
     expected_delivery: data.expected_delivery ? String(data.expected_delivery).slice(0, 10) : '',
     video_duration: data.video_duration || '',
+    budget: data.budget != null ? String(Number(data.budget)) : '',
   })
   const [errors, setErrors] = useState({})
   const [saving, setSaving] = useState(false)
@@ -139,6 +140,8 @@ function EditForm({ data, email, onDone, onCancel }) {
     const er = {}
     if (f.requirements.trim().length < 10) er.requirements = 'Please describe your requirements (at least 10 characters).'
     if (f.reference_url.trim() && !URL_RE.test(f.reference_url.trim())) er.reference_url = 'Enter a valid URL starting with http:// or https://'
+    const budget = f.budget.replace(/[,\s]/g, '')
+    if (budget && (!/^\d+(\.\d{1,2})?$/.test(budget) || Number(budget) > 10000000)) er.budget = 'Enter an amount in numbers, e.g. 1500.'
     setErrors(er)
     if (Object.keys(er).length) return
     setSaving(true)
@@ -149,6 +152,7 @@ function EditForm({ data, email, onDone, onCancel }) {
         requirements: f.requirements.trim(),
         reference_url: f.reference_url.trim(),
         video_duration: f.video_duration.trim(),
+        budget: budget || null,
       }
       if (f.expected_delivery) body.expected_delivery = f.expected_delivery
       const res = await trackApi.update(body)
@@ -186,6 +190,16 @@ function EditForm({ data, email, onDone, onCancel }) {
             <label htmlFor="e-del" className="label">Expected delivery</label>
             <input id="e-del" type="date" min={todayStr()} className="input [color-scheme:dark]" value={f.expected_delivery} onChange={set('expected_delivery')} />
           </div>
+        </div>
+        <div>
+          <label htmlFor="e-budget" className="label">Your budget <span className="font-normal text-white/40">(optional)</span></label>
+          <input
+            id="e-budget" type="text" inputMode="decimal" maxLength={12} className={ec('budget')}
+            value={f.budget}
+            onChange={(e) => { const v = e.target.value.replace(/[^\d.,]/g, ''); setF((p) => ({ ...p, budget: v })); setErrors((er) => ({ ...er, budget: undefined })) }}
+            placeholder="Amount you would like to pay, e.g. 1500" aria-invalid={!!errors.budget}
+          />
+          {errors.budget && <p className="mt-1.5 text-sm text-red-400" role="alert">{errors.budget}</p>}
         </div>
         <div>
           <label htmlFor="e-ref" className="label">Reference video URL</label>
@@ -288,6 +302,7 @@ function Result({ data, email, onUpdated, onRefresh, refreshing, onBack, reduced
           <Info icon={Film} label="Service">{data.service_name || '—'}</Info>
           <Info icon={Clock} label="Video duration">{data.video_duration || '—'}</Info>
           <Info icon={Calendar} label="Expected delivery">{formatDate(data.expected_delivery)}</Info>
+          <Info icon={Wallet} label="Your budget">{data.budget != null ? formatPrice(data.budget, settings.currency || 'INR') : 'Not given'}</Info>
           <Info icon={Calendar} label="Submitted">{formatDate(data.created_at)}</Info>
           <div className="sm:col-span-2">
             <Info icon={FileText} label="Requirements"><span className="whitespace-pre-line">{data.requirements || '—'}</span></Info>

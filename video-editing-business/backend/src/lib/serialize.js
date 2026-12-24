@@ -163,6 +163,7 @@ export function toEnquiry(r) {
     requirements: r.requirements,
     reference_url: r.reference_url ?? null,
     expected_delivery: dateOnly(r.expected_delivery),
+    budget: num(r.budget),
     attachments: arr(r.attachments),
     status: r.status,
     admin_notes: r.admin_notes ?? null,

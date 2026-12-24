@@ -166,6 +166,8 @@ CREATE TABLE IF NOT EXISTS enquiries (
 CREATE INDEX IF NOT EXISTS idx_enquiries_status ON enquiries (status);
 CREATE INDEX IF NOT EXISTS idx_enquiries_created ON enquiries (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_enquiries_email ON enquiries (email);
+-- Optional amount the customer is willing to pay (their counter-offer to the listed price).
+ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS budget NUMERIC(12,2) CHECK (budget IS NULL OR budget >= 0);
 
 -- ---------------------------------------------------------------------
 -- orders
