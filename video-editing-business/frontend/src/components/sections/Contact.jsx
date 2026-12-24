@@ -70,7 +70,7 @@ function Field({ id, label, error, required, children }) {
   )
 }
 
-function SuccessPanel({ code, settings, onReset }) {
+function SuccessPanel({ code, email, settings, onReset }) {
   const reduced = useReducedEffects()
   const [copied, setCopied] = useState(false)
   const wa = whatsappLink(settings.whatsapp_number, `Hi, I just submitted request ${code}`)
@@ -146,6 +146,14 @@ function SuccessPanel({ code, settings, onReset }) {
         </div>
       </div>
 
+      <div className="mt-4 flex w-full max-w-sm items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left text-sm text-white/70">
+        <Mail className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" aria-hidden="true" />
+        <p className="min-w-0 [overflow-wrap:anywhere]">
+          We've emailed a confirmation{email ? <> to <span className="font-semibold text-white">{email}</span></> : null}.
+          {' '}Not in your inbox? Please check your <span className="font-semibold text-white">Spam</span> or <span className="font-semibold text-white">Promotions</span> folder and mark it as <span className="font-semibold text-white">"Not spam"</span>.
+        </p>
+      </div>
+
       <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
         <Link to={`/track?code=${encodeURIComponent(code)}`} className="btn-primary">
           <Search className="h-5 w-5" aria-hidden="true" /> Track your request
@@ -172,6 +180,7 @@ export default function Contact() {
   const [loading, setLoading] = useState(false)
   const [progress, setProgress] = useState(0)
   const [code, setCode] = useState(null)
+  const [sentEmail, setSentEmail] = useState('')
   const fileInput = useRef(null)
   const formTop = useRef(null)
 
@@ -245,6 +254,7 @@ export default function Contact() {
       const res = await publicApi.submitEnquiry(fd, (ev) => {
         if (ev.total) setProgress(Math.round((ev.loaded / ev.total) * 100))
       })
+      setSentEmail(form.email.trim())
       setCode(res?.tracking_code || '')
       toast.success(res?.message || 'Request submitted!')
       setForm(EMPTY)
@@ -350,7 +360,7 @@ export default function Contact() {
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-brand-400 to-transparent" />
               <AnimatePresence mode="wait">
                 {code ? (
-                  <SuccessPanel key="ok" code={code} settings={settings} onReset={() => setCode(null)} />
+                  <SuccessPanel key="ok" code={code} email={sentEmail} settings={settings} onReset={() => setCode(null)} />
                 ) : (
                   <motion.form
                     key="form"
