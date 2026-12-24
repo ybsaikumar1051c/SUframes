@@ -2,8 +2,9 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { getSql } from '../lib/db.js';
 import { requireAdmin } from '../lib/security.js';
-import { HttpError } from '../lib/http.js';
-import { cloudinaryEnabled, deleteMedia } from '../lib/cloudinary.js';
+import { HttpError, readJson } from '../lib/http.js';
+import { cloudinaryEnabled, deleteMedia, uploadFile } from '../lib/cloudinary.js';
+import { downloadThumbnail } from '../lib/linkThumbnail.js';
 import { toCategory, toVideo } from '../lib/serialize.js';
 import { slugify } from '../lib/utils.js';
 
@@ -216,6 +217,16 @@ r.put('/admin/portfolio/reorder', requireAdmin, async (c) => {
     }
   });
   return c.json({ message: 'Order updated' });
+});
+
+// Copy the cover image of a YouTube / Instagram / Vimeo / Drive / Facebook link to Cloudinary.
+r.post('/admin/portfolio/thumbnail-from-link', requireAdmin, async (c) => {
+  const { url } = z.object({ url: httpUrl }).parse(await readJson(c));
+  if (!cloudinaryEnabled(c.env)) throw new HttpError(503, 'Media uploads are not configured (set CLOUDINARY_* secrets)');
+  const file = await downloadThumbnail(url);
+  if (!file) throw new HttpError(404, 'Could not get a thumbnail from this link. Please upload one instead.');
+  const up = await uploadFile(c.env, file, { resource_type: 'image', folder: 'portfolio' });
+  return c.json({ url: up.url, public_id: up.public_id });
 });
 
 r.get('/admin/portfolio/:id', requireAdmin, async (c) => {

@@ -193,6 +193,39 @@ export default function Portfolio() {
   const [deleting, setDeleting] = useState(false)
   const [catsOpen, setCatsOpen] = useState(false)
   const lastMetaUrl = useRef('')
+  const [thumbBusy, setThumbBusy] = useState(false)
+  const autoThumb = useRef({ link: '', url: '' })
+
+  // Pull the cover image from a YouTube / Instagram / Vimeo / Drive link into the thumbnail.
+  const fetchLinkThumb = async (link, { quiet = false } = {}) => {
+    autoThumb.current.link = link
+    setThumbBusy(true)
+    try {
+      const r = await adminApi.portfolio.thumbnailFromLink(link)
+      autoThumb.current.url = r.url
+      setForm((f) => (f.video_url === link ? { ...f, thumbnail_url: r.url, thumbnail_public_id: r.public_id || '' } : f))
+      if (!quiet) toast.success('Thumbnail copied from the link')
+    } catch (err) {
+      if (!quiet) toast.error(getErrorMessage(err))
+    } finally {
+      setThumbBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    if (!editing) return
+    const link = form.video_url.trim()
+    const embed = getEmbed(link)
+    if (!embed || link === autoThumb.current.link) return
+    // Only fill an empty thumbnail, or replace one we fetched automatically for an earlier link.
+    if (form.thumbnail_url && form.thumbnail_url !== autoThumb.current.url) return
+    if (editing === 'new' && (embed.provider === 'instagram' || /\/shorts\//.test(link))) {
+      setForm((f) => (f.aspect_ratio === '16:9' ? { ...f, aspect_ratio: '9:16' } : f))
+    }
+    const t = setTimeout(() => fetchLinkThumb(link, { quiet: true }), 600)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editing, form.video_url])
 
   const filtered = filter === 'all' ? videos : videos.filter((v) => String(v.category_id ?? 'none') === filter)
 
@@ -218,6 +251,7 @@ export default function Portfolio() {
   const openNew = () => {
     setForm({ ...EMPTY, category_id: filter !== 'all' && filter !== 'none' ? filter : '' })
     lastMetaUrl.current = ''
+    autoThumb.current = { link: '', url: '' }
     setErrors({})
     setEditing('new')
   }
@@ -228,6 +262,7 @@ export default function Portfolio() {
       category_id: v.category_id == null ? '' : String(v.category_id),
     })
     lastMetaUrl.current = v.video_url || ''
+    autoThumb.current = { link: '', url: '' }
     setErrors({})
     setEditing(v)
   }
@@ -469,6 +504,13 @@ export default function Portfolio() {
               value={form.thumbnail_url}
               onChange={(r) => setForm((f) => ({ ...f, thumbnail_url: r?.url || '', thumbnail_public_id: r?.public_id || '' }))}
             />
+            {isEmbedUrl(form.video_url) && (
+              <button type="button" disabled={thumbBusy} onClick={() => fetchLinkThumb(form.video_url.trim())} className="btn-secondary min-h-[44px] w-full justify-center disabled:opacity-60">
+                {thumbBusy
+                  ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" /> Getting thumbnail from link…</>
+                  : <><Wand2 className="h-4 w-4" /> Get thumbnail from link</>}
+              </button>
+            )}
             {autoPoster && form.thumbnail_url !== autoPoster && (
               <button type="button" onClick={() => setForm((f) => ({ ...f, thumbnail_url: autoPoster, thumbnail_public_id: '' }))} className="btn-secondary min-h-[44px] w-full justify-center">
                 <Wand2 className="h-4 w-4" /> Use auto thumbnail

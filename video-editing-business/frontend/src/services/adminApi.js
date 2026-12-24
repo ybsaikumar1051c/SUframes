@@ -31,7 +31,11 @@ export const adminApi = {
   services: crud('services'),
   pricing: { ...crud('pricing'), setCurrency: (currency, currency_symbol) => d(api.put('/admin/pricing/currency', { currency, currency_symbol })) },
   categories: crud('categories'),
-  portfolio: { ...crud('portfolio'), reorder: (ids) => d(api.put('/admin/portfolio/reorder', { ids })) },
+  portfolio: {
+    ...crud('portfolio'),
+    reorder: (ids) => d(api.put('/admin/portfolio/reorder', { ids })),
+    thumbnailFromLink: (url) => d(api.post('/admin/portfolio/thumbnail-from-link', { url })),
+  },
   enquiries: { ...crud('enquiries'), convert: (id) => d(api.post(`/admin/enquiries/${id}/convert`)) },
   orders: crud('orders'),
   testimonials: crud('testimonials'),
