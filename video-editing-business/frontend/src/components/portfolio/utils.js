@@ -1,4 +1,5 @@
 import { cldTransform, cldVideoPoster } from '../../services/upload'
+import { getEmbed } from '../../services/videoLinks'
 
 export function formatDuration(sec) {
   const n = Math.round(Number(sec))
@@ -12,7 +13,7 @@ export function formatDuration(sec) {
 export function posterFor(video, width = 800) {
   if (!video) return null
   if (video.thumbnail_url) return cldTransform(video.thumbnail_url, `f_auto,q_auto,w_${width}`)
-  return cldVideoPoster(video.video_url, width)
+  return cldVideoPoster(video.video_url, width) || getEmbed(video.video_url)?.thumb || null
 }
 
 /** Card aspect classes: portrait videos get taller cards (capped so the grid stays balanced). */

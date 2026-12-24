@@ -7,6 +7,7 @@ import {
 import adminApi from '../../services/adminApi'
 import { getErrorMessage } from '../../services/api'
 import { cldTransform, cldVideoPoster } from '../../services/upload'
+import { getEmbed, isEmbedUrl } from '../../services/videoLinks'
 import Modal from '../components/Modal'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { Input, Textarea, Select, Toggle } from '../components/FormField'
@@ -27,7 +28,7 @@ const fmtDuration = (s) => {
   if (!n) return null
   return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`
 }
-const thumbOf = (v) => (v.thumbnail_url ? cldTransform(v.thumbnail_url, 'f_auto,q_auto,w_600') : cldVideoPoster(v.video_url, 600))
+const thumbOf = (v) => (v.thumbnail_url ? cldTransform(v.thumbnail_url, 'f_auto,q_auto,w_600') : cldVideoPoster(v.video_url, 600) || getEmbed(v.video_url)?.thumb || null)
 
 function Thumb({ v, className = '' }) {
   const src = thumbOf(v)
@@ -450,13 +451,13 @@ export default function Portfolio() {
               folder="portfolio"
               aspect="video"
               label="Video *"
-              hint="MP4, WebM or MOV. Duration is detected automatically."
+              hint="MP4, WebM or MOV, or paste a YouTube / Instagram / Vimeo / Google Drive link."
               value={form.video_url}
               onChange={(r) => setForm((f) => ({ ...f, video_url: r?.url || '', video_public_id: r?.public_id || '' }))}
             />
             {errors.video_url && <p className="text-sm text-red-400">{errors.video_url}</p>}
-            <Input label="Or paste video URL" value={form.video_url} onChange={(e) => setForm((f) => ({ ...f, video_url: e.target.value, video_public_id: '' }))} placeholder="https://res.cloudinary.com/..." />
-            {form.video_url && (
+            <Input label="Or paste video URL" value={form.video_url} onChange={(e) => setForm((f) => ({ ...f, video_url: e.target.value, video_public_id: '' }))} placeholder="https://www.instagram.com/reel/... or https://youtu.be/..." />
+            {form.video_url && !isEmbedUrl(form.video_url) && (
               <video key={form.video_url} src={form.video_url} preload="metadata" muted playsInline className="hidden" onLoadedMetadata={onMeta} />
             )}
             <MediaUpload

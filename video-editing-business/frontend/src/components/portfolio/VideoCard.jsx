@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Play, Star, Clock } from 'lucide-react'
 import { formatDuration, posterFor, cardAspect } from './utils'
+import { isEmbedUrl } from '../../services/videoLinks'
 
 const canHover = () => typeof window !== 'undefined' && window.matchMedia?.('(hover: hover) and (pointer: fine)').matches
 
@@ -16,7 +17,7 @@ const VideoCard = forwardRef(function VideoCard({ video, index = 0, onOpen, redu
   const duration = formatDuration(video.duration_seconds)
 
   const enter = () => {
-    if (!canHover() || !video.video_url) return
+    if (!canHover() || !video.video_url || isEmbedUrl(video.video_url)) return
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setHovered(true), 180)
   }

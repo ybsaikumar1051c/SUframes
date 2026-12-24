@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X, Clock } from 'lucide-react'
 import { formatDuration, posterFor, playerAspect } from './utils'
+import { getEmbed } from '../../services/videoLinks'
 
 const slide = {
   enter: (dir) => ({ opacity: 0, x: dir * 80, scale: 0.96 }),
@@ -10,7 +11,45 @@ const slide = {
   exit: (dir) => ({ opacity: 0, x: dir * -80, scale: 0.96 }),
 }
 
+// YouTube / Instagram / Vimeo / Drive / Facebook links play inside the platform's own player.
+function EmbedPlayer({ video, embed }) {
+  const [loaded, setLoaded] = useState(false)
+  const insta = embed.provider === 'instagram'
+  // Instagram's embed adds a header and footer around the video, so give it a taller box.
+  const style = insta
+    ? { aspectRatio: '9 / 13', maxWidth: 'min(100%, 400px, calc((100dvh - 200px) * 9 / 13))' }
+    : playerAspect(video.aspect_ratio)
+  return (
+    <div
+      className={`relative mx-auto w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-glow-lg ring-1 ring-white/10 ${insta ? 'bg-white' : 'bg-black'}`}
+      style={style}
+    >
+      {!loaded && (
+        <div className="absolute inset-0 grid place-items-center bg-ink-900">
+          <span className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-brand-400" aria-hidden="true" />
+        </div>
+      )}
+      <iframe
+        key={embed.src}
+        src={embed.src}
+        title={video.title || 'Video'}
+        onLoad={() => setLoaded(true)}
+        className="absolute inset-0 h-full w-full border-0"
+        allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    </div>
+  )
+}
+
 function Player({ video, onSwipe }) {
+  const embed = getEmbed(video.video_url)
+  if (embed) return <EmbedPlayer video={video} embed={embed} />
+  return <FilePlayer video={video} onSwipe={onSwipe} />
+}
+
+function FilePlayer({ video, onSwipe }) {
   const ref = useRef(null)
   const boxRef = useRef(null)
   const [playing, setPlaying] = useState(false)

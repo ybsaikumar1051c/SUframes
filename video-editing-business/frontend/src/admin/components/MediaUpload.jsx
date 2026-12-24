@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ImagePlus, Film, Link2, RefreshCw, Trash2, UploadCloud } from 'lucide-react'
+import { ImagePlus, Film, Link2, RefreshCw, Trash2, UploadCloud, ExternalLink } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { uploadMedia, cldTransform } from '../../services/upload'
 import { getErrorMessage } from '../../services/api'
+import { getEmbed, PROVIDER_NAMES } from '../../services/videoLinks'
 
 const ASPECTS = { video: 'aspect-video', square: 'aspect-square', portrait: 'aspect-[9/16] max-h-[420px]' }
 
@@ -15,6 +16,7 @@ export default function MediaUpload({ kind = 'image', value, onChange, label, fo
   const uploading = progress !== null
   const accept = kind === 'video' ? 'video/mp4,video/webm,video/quicktime' : 'image/jpeg,image/png,image/webp,image/gif'
   const Icon = kind === 'video' ? Film : ImagePlus
+  const embed = kind === 'video' ? getEmbed(value) : null
 
   const handleFile = async (file) => {
     if (!file || uploading) return
@@ -54,7 +56,17 @@ export default function MediaUpload({ kind = 'image', value, onChange, label, fo
           <motion.div key="preview" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
             className="relative overflow-hidden rounded-2xl border border-white/10 bg-ink-900">
             <div className={`${ASPECTS[aspect] || ASPECTS.video} w-full mx-auto bg-black/40`}>
-              {kind === 'video'
+              {embed ? (
+                <div className="relative grid h-full w-full place-items-center overflow-hidden">
+                  {embed.thumb && <img src={embed.thumb} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />}
+                  <div className="relative px-4 text-center">
+                    <Film className="mx-auto h-8 w-8 text-brand-400" aria-hidden="true" />
+                    <p className="mt-2 text-sm font-semibold">{PROVIDER_NAMES[embed.provider]} video linked</p>
+                    <p className="mt-1 text-xs text-white/60">It plays in {PROVIDER_NAMES[embed.provider]}'s player on the website.</p>
+                    <a href={value} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs text-brand-300 hover:underline">Open link <ExternalLink className="h-3 w-3" /></a>
+                  </div>
+                </div>
+              ) : kind === 'video'
                 ? <video src={value} muted controls playsInline preload="metadata" className="h-full w-full object-contain" />
                 : <img src={cldTransform(value, 'f_auto,q_auto,w_900')} alt="" className="h-full w-full object-cover" />}
             </div>
